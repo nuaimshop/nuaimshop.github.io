@@ -394,6 +394,20 @@
       @media (prefers-color-scheme: dark) {
         .cod-note { background: #123524; color: #a8d8b9; border-color: #1e4d33; }
       }
+          .welcome-banner {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 9990;
+        background: linear-gradient(90deg, #0b3d2a, #14532d); color: #fff;
+        text-align: center; padding: .8rem 2.6rem .8rem 1rem; font-size: .98rem;
+        transform: translateY(-110%); transition: transform .45s ease;
+        box-shadow: 0 4px 18px rgba(0,0,0,.18);
+      }
+      .welcome-banner.show { transform: translateY(0); }
+      .welcome-banner b { color: #f3d27a; }
+      .welcome-banner button {
+        position: absolute; right: .5rem; top: 50%; transform: translateY(-50%);
+        background: transparent; border: 0; color: #fff; font-size: 1.15rem;
+        cursor: pointer; padding: .3rem .5rem; line-height: 1;
+      }
     </style>
     </head>
   <body>
@@ -1184,5 +1198,22 @@
     </script>
 <script>window.NUIM_LICENSE_ID = "nuaim-shop";</script>
 <script src="license-check.js"></script>
-</body>
+    <div class="welcome-banner" id="welcomeBanner" role="status">
+      <b>Nuaim Shop-এ স্বাগতম!</b> খাঁটি অর্গানিক খাবার — ক্যাশ অন ডেলিভারিতে অর্ডার করুন।
+      <button type="button" id="welcomeClose" aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <script>
+      (function () {
+        try { if (sessionStorage.getItem("nuim_welcomed")) return; } catch (e) {}
+        var b = document.getElementById("welcomeBanner");
+        function hide() {
+          b.classList.remove("show");
+          try { sessionStorage.setItem("nuim_welcomed", "1"); } catch (e) {}
+        }
+        setTimeout(function () { b.classList.add("show"); }, 600);
+        setTimeout(hide, 5600);
+        document.getElementById("welcomeClose").addEventListener("click", hide);
+      })();
+    </script>
+  </body>
 </html>
