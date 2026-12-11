@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Nuaim Shop — খাঁটি অর্গানিক খাবারের দোকান। মধু, খেজুর, সরিষার তেল, চাল, মসলা ও ঘি।" />
+    <link rel="icon" href="assets/logo.jpg" />
+    <title>Nuaim Shop — খাঁটি অর্গানিক খাবার</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fdf8ef;
+        --bg-soft: #f9efdb;
+        --surface: #ffffff;
+        --surface-2: #fdf3e0;
+        --ink: #2e2118;
+        --ink-soft: #5d4c3a;
+        --ink-faint: #8a7660;
+        --line: #f0e2c8;
+        --orange: #f5821f;
+        --orange-deep: #dd6d08;
+        --orange-soft: #fdeeda;
+        --green: #2e7d32;
+        --green-soft: #e6f2e2;
+        --red: #e5392c;
+        --wa: #1faa55;
+        --wa-deep: #128c46;
+        --shadow: 0 8px 24px rgba(120, 72, 20, .12);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #1b140e;
+          --bg-soft: #241a11;
+          --surface: #2a1f14;
+          --surface-2: #332619;
+          --ink: #f7ecd9;
+          --ink-soft: #d8c3a4;
+          --ink-faint: #a98f6f;
+          --line: #453322;
+          --orange: #ff9a3d;
+          --orange-deep: #f5821f;
+          --orange-soft: #3d2a14;
+          --green: #8fce7a;
+          --green-soft: #26381f;
+          --shadow: 0 8px 24px rgba(0, 0, 0, .4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hind Siliguri", system-ui, sans-serif;
+        font-size: 16.5px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: 4.6rem;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--orange-deep); }
+      button { font-family: inherit; cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      .wrap { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+      h1, h2, h3 { font-family: "Hind Siliguri", system-ui, sans-serif; }
+      h2 { font-size: clamp(1.4rem, 4.5vw, 1.9rem); line-height: 1.3; margin: 0 0 .4rem; font-weight: 700; }
+      .section { padding: 2.2rem 0; }
+      .section-head { text-align: center; max-width: 640px; margin: 0 auto 1.4rem; }
+      .section-head p { color: var(--ink-soft); margin: 0; }
+      .kicker {
+        display: inline-block; font-size: .85rem; font-weight: 700; letter-spacing: .03em;
+        color: var(--orange-deep); background: var(--orange-soft);
+        padding: .22rem .8rem; border-radius: 999px; margin-bottom: .55rem;
+      }
+
+      /* ---------- top bar (app style) ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 2px 12px rgba(120, 72, 20, .07);
+      }
+      .topbar-in {
+        display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center;
+        padding: .45rem 0;
+      }
+      .icon-btn {
+        width: 2.9rem; height: 2.9rem; border: none; background: transparent; color: var(--ink);
+        display: grid; place-items: center; border-radius: 12px; position: relative;
+      }
+      .icon-btn:hover { background: var(--orange-soft); }
+      .brand { display: flex; align-items: center; justify-content: center; gap: .55rem; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 12px; flex: none;
+        background: var(--orange); color: #fff;
+        display: grid; place-items: center;
+      }
+      .brand-name { font-weight: 700; font-size: 1.35rem; line-height: 1.1; letter-spacing: .01em; white-space: nowrap; }
+      .brand-name .shop { color: var(--orange-deep); }
+      .brand-sub { font-size: .75rem; color: var(--ink-faint); line-height: 1.2; text-align: center; }
+      .cart-badge {
+        position: absolute; top: 2px; right: 2px;
+        background: var(--orange); color: #fff; min-width: 20px; height: 20px; border-radius: 999px;
+        display: grid; place-items: center; font-size: .75rem; font-weight: 700; padding: 0 5px;
+      }
+
+      /* ---------- drawer menu ---------- */
+      .drawer-overlay {
+        position: fixed; inset: 0; background: rgba(30, 18, 8, .45); z-index: 70;
+        opacity: 0; pointer-events: none; transition: opacity .25s ease;
+      }
+      .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+      .drawer {
+        position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 84vw); z-index: 71;
+        background: var(--surface); transform: translateX(-105%); transition: transform .25s ease;
+        padding: 1.1rem; display: flex; flex-direction: column; gap: .3rem;
+        box-shadow: var(--shadow);
+      }
+      .drawer.open { transform: translateX(0); }
+      .drawer .drawer-brand { display: flex; align-items: center; gap: .55rem; margin-bottom: 1rem; }
+      .drawer a {
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1.02rem;
+        padding: .7rem .8rem; border-radius: 12px; display: flex; align-items: center; gap: .6rem;
+      }
+      .drawer a:hover { background: var(--orange-soft); }
+      .drawer a svg { color: var(--orange-deep); flex: none; }
+
+      /* ---------- search bar ---------- */
+      .searchbar { display: none; background: var(--surface); border-bottom: 1px solid var(--line); padding: .6rem 0; }
+      .searchbar.open { display: block; }
+      .searchbar input {
+        width: 100%; font: inherit; padding: .65rem 1rem; border: 1.5px solid var(--line);
+        border-radius: 999px; background: var(--bg); color: var(--ink);
+      }
+      .searchbar input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+
+      /* ---------- banner ---------- */
+      .banner-wrap { padding-top: 1rem; }
+      .banner {
+        position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
+        min-height: 300px; display: flex; align-items: center;
+      }
+      .banner img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .banner::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(43, 24, 6, .78) 0%, rgba(43, 24, 6, .55) 55%, rgba(43, 24, 6, .12) 100%);
+      }
+      .banner-in { position: relative; z-index: 1; padding: 2rem 1.6rem; max-width: 620px; color: #fff; }
+      .banner .kicker { background: var(--orange); color: #fff; }
+      .banner h1 { font-size: clamp(1.7rem, 5.5vw, 2.7rem); line-height: 1.25; margin: 0 0 .6rem; font-weight: 700; }
+      .banner p.lead { font-size: 1.02rem; margin: 0 0 1.2rem; color: #fdeeda; }
+      .hero-cta { display: flex; gap: .7rem; flex-wrap: wrap; }
+      .btn {
+        border: none; border-radius: 999px; padding: .7rem 1.35rem; font-weight: 700; font-size: 1rem;
+        display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; min-height: 3rem;
+        transition: transform .15s ease, background .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-orange { background: var(--orange); color: #fff; }
+      .btn-orange:hover { background: var(--orange-deep); }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover { background: var(--wa-deep); }
+      .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-outline:hover { border-color: var(--orange); }
+
+      /* ---------- trust strip ---------- */
+      .strip { margin-top: 1.2rem; }
+      .strip-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
+      @media (max-width: 760px) { .strip-in { grid-template-columns: repeat(2, 1fr); } }
+      .strip-item {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: .85rem .9rem; display: flex; gap: .65rem; align-items: flex-start;
+      }
+      .strip-item svg { color: var(--orange-deep); flex: none; margin-top: .15rem; }
+      .strip-item b { display: block; font-size: .95rem; line-height: 1.35; }
+      .strip-item span { font-size: .83rem; color: var(--ink-faint); line-height: 1.45; display: block; }
+
+      /* ---------- categories ---------- */
+      .cat-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1rem; max-width: 760px; margin-inline: auto;
+      }
+      .cat-card {
+        border: none; background: transparent; padding: 0; text-align: center; color: var(--ink);
+      }
+      .cat-card .cat-img {
+        background: var(--surface); border: 2px solid var(--line); border-radius: 22px;
+        aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center;
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .cat-card img { width: 100%; height: 100%; object-fit: cover; }
+      .cat-card .cat-name { display: block; font-weight: 700; font-size: 1.02rem; margin-top: .5rem; }
+      .cat-card[aria-pressed="true"] .cat-img { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
+      .cat-card[aria-pressed="true"] .cat-name { color: var(--orange-deep); }
+      .cat-card:active .cat-img { transform: scale(.97); }
+      /* ---------- products ---------- */
+      .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+      @media (max-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; } }
+      .grid-note { color: var(--ink-soft); grid-column: 1 / -1; text-align: center; }
+      .skeleton { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+      .skeleton .sk-img { aspect-ratio: 1 / 1; background: var(--surface-2); }
+      .skeleton .sk-body { padding: .85rem .95rem 1rem; display: grid; gap: .55rem; }
+      .skeleton .sk-line { height: .95rem; border-radius: 6px; background: var(--surface-2); }
+      .skeleton .sk-line.short { width: 55%; }
+      .skeleton .sk-btn { height: 2.9rem; border-radius: 12px; background: var(--surface-2); margin-top: .3rem; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        overflow: hidden; display: flex; flex-direction: column;
+        box-shadow: 0 2px 10px rgba(120, 72, 20, .06);
+      }
+      .card[hidden] { display: none; }
+      .card-img { position: relative; background: var(--surface-2); }
+      .card-img img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      .card-img img.contain { object-fit: contain; background: #fff; padding: .6rem; }
+      .tag {
+        position: absolute; top: .6rem; left: 0; background: var(--red); color: #fff;
+        font-size: .76rem; font-weight: 700; padding: .26rem .7rem .26rem .6rem;
+        border-radius: 0 999px 999px 0;
+      }
+      .tag:empty { display: none; }
+      .card-body { padding: .85rem .95rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+      .card h3 { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.35; }
+      .card h3 .en { font-size: .8rem; color: var(--ink-faint); font-weight: 600; display: block; }
+      .card p {
+        margin: 0; color: var(--ink-soft); font-size: .88rem; flex: 1;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .price-row { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; }
+      .price { font-weight: 700; color: var(--orange-deep); font-size: 1.18rem; }
+      .price-unit { color: var(--ink-faint); font-size: .85rem; font-weight: 600; }
+      .card-meta { display: flex; gap: .35rem; flex-wrap: wrap; }
+      .pill { background: var(--green-soft); color: var(--green); font-size: .76rem; font-weight: 700; padding: .14rem .55rem; border-radius: 999px; }
+      .card-actions { display: flex; gap: .5rem; margin-top: .5rem; }
+      .add-btn {
+        flex: 1; border: 1.5px solid var(--orange); background: transparent; color: var(--orange-deep);
+        border-radius: 12px; font-weight: 700; font-size: .95rem; padding: .55rem .4rem; min-height: 2.9rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      }
+      .add-btn:hover { background: var(--orange-soft); }
+      .add-btn.added { background: var(--orange); color: #fff; }
+      .wa-btn {
+        width: 2.9rem; flex: none; border: none; border-radius: 12px; background: var(--wa); color: #fff;
+        display: grid; place-items: center; min-height: 2.9rem;
+      }
+      .wa-btn:hover { background: var(--wa-deep); }
+
+      /* ---------- basket / order ---------- */
+      .basket {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+        padding: 1.7rem; box-shadow: var(--shadow);
+      }
+      .basket .sub { color: var(--ink-soft); margin: 0 0 1.2rem; max-width: 560px; }
+      .basket-empty {
+        border: 1.5px dashed var(--line); border-radius: 14px; padding: 1.2rem;
+        text-align: center; color: var(--ink-soft); background: var(--bg);
+      }
+      .basket-list { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .6rem; }
+      .basket-item {
+        display: flex; align-items: center; gap: .8rem; background: var(--bg);
+        border: 1px solid var(--line); border-radius: 14px; padding: .55rem .8rem;
+      }
+      .basket-item .name { font-weight: 700; flex: 1; min-width: 0; }
+      .qty { display: inline-flex; align-items: center; gap: .15rem; }
+      .qty button {
+        width: 2.6rem; height: 2.6rem; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--orange-deep); font-size: 1.15rem; font-weight: 700; line-height: 1;
+      }
+      .qty .n { min-width: 2ch; text-align: center; font-weight: 700; }
+      .qty .unit { font-size: .85rem; color: var(--ink-faint); margin-right: .3rem; }
+      .remove-btn { border: none; background: transparent; color: var(--red); opacity: .8; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 10px; }
+      .remove-btn:hover { opacity: 1; }
+      .order-form { display: grid; gap: .7rem; margin: 1.1rem 0 .4rem; text-align: left; }
+      .order-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+      .order-form input, .order-form textarea {
+        font: inherit; padding: .65rem .8rem; border: 1.5px solid var(--line);
+        border-radius: .7rem; background: var(--bg); color: var(--ink); width: 100%;
+      }
+      .order-form input:focus, .order-form textarea:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+      .basket-actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: .8rem; }
+      .wa-note {
+        margin-top: 1rem; font-size: .92rem; background: var(--green-soft); color: var(--ink);
+        border-radius: 12px; padding: .75rem 1rem; display: none;
+      }
+      .wa-note.show { display: block; }
+
+      /* ---------- why / steps ---------- */
+      .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; align-items: start; }
+      @media (max-width: 820px) { .why-grid { grid-template-columns: 1fr; } }
+      .why-list { display: grid; gap: 1.15rem; margin-top: .4rem; }
+      .why-item { display: flex; gap: .9rem; }
+      .why-ico { width: 46px; height: 46px; flex: none; border-radius: 14px; background: var(--orange-soft); color: var(--orange-deep); display: grid; place-items: center; }
+      .why-item b { display: block; font-size: 1.05rem; margin-bottom: .15rem; }
+      .why-item p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
+      .steps { counter-reset: step; display: grid; gap: 1rem; }
+      .step { display: flex; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+      .step-num {
+        counter-increment: step; width: 42px; height: 42px; flex: none; border-radius: 50%;
+        background: var(--orange); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 1.1rem;
+      }
+      .step-num::before { content: counter(step); }
+      .step b { display: block; margin-bottom: .15rem; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
+
+      /* ---------- faq ---------- */
+      .faq { max-width: 760px; margin-inline: auto; }
+      details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: .7rem; }
+      summary { padding: .95rem 1.2rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-size: 1.3rem; color: var(--orange-deep); font-weight: 700; flex: none; }
+      details[open ] summary::after { content: "–"; }
+      details p { margin: 0; padding: 0 1.2rem 1.1rem; color: var(--ink-soft); }
+
+      /* ---------- contact ---------- */
+      .contact-card {
+        border: 1.5px dashed var(--orange); background: var(--orange-soft); border-radius: 22px;
+        padding: 1.6rem; display: flex; gap: 1.2rem; align-items: flex-start; flex-wrap: wrap;
+      }
+      .contact-card .wa-big {
+        width: 56px; height: 56px; flex: none; border-radius: 16px; background: var(--wa); color: #fff; display: grid; place-items: center;
+      }
+      .contact-card h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+      .contact-card p { margin: 0; color: var(--ink-soft); max-width: 560px; }
+
+      footer { border-top: 1px solid var(--line); padding: 2rem 0 1.6rem; background: var(--bg-soft); margin-top: 1rem; }
+      .foot { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
+      .foot nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+      .foot nav a { color: var(--ink-soft); text-decoration: none; font-weight: 600; padding: .4rem 0; display: inline-block; min-height: 2.25rem; }
+      .foot small { color: var(--ink-faint); display: block; margin-top: .4rem; }
+
+      /* ---------- floating cart ---------- */
+      .float-cart {
+        position: fixed; right: 0; top: 42%; z-index: 45;
+        background: var(--orange); color: #fff; border: none; text-align: center;
+        border-radius: 14px 0 0 14px; padding: .65rem .7rem .55rem; min-width: 76px;
+        box-shadow: var(--shadow); line-height: 1.3;
+      }
+      .float-cart .fc-count { display: block; font-weight: 700; font-size: .88rem; }
+      .float-cart .fc-total {
+        display: block; background: #fff; color: var(--orange-deep); font-weight: 700;
+        border-radius: 8px; padding: .1rem .3rem; margin-top: .3rem; font-size: .88rem;
+      }
+      .float-cart .fc-total:empty { display: none; }
+
+      /* ---------- floating WhatsApp ---------- */
+      .float-wa {
+        position: fixed; right: 1rem; bottom: 5.6rem; z-index: 45;
+        width: 56px; height: 56px; border-radius: 50%; border: none;
+        background: var(--wa); color: #fff; display: grid; place-items: center;
+        box-shadow: var(--shadow);
+      }
+      .float-wa:hover { background: var(--wa-deep); }
+
+      /* ---------- bottom nav ---------- */
+      .bottom-nav {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: var(--orange); color: #fff;
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: 0 -4px 18px rgba(120, 72, 20, .18);
+      }
+      .bottom-nav button, .bottom-nav a {
+        background: none; border: none; color: #fff; text-decoration: none;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        padding: .5rem 0 .45rem; font-size: .78rem; font-weight: 700; position: relative; min-height: 3.6rem;
+      }
+      .bottom-nav .nav-badge {
+        position: absolute; top: 4px; left: calc(50% + 2px);
+        background: #2e2118; color: #fff; min-width: 19px; height: 19px; border-radius: 999px;
+        display: grid; place-items: center; font-size: .72rem; font-weight: 700; padding: 0 5px;
+      }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 5.4rem; transform: translate(-50%, 160%);
+        background: #2e2118; color: #fdf3e0; padding: .8rem 1.3rem; border-radius: 999px;
+        font-weight: 700; box-shadow: var(--shadow); z-index: 60; transition: transform .3s ease;
+        max-width: calc(100% - 2rem); text-align: center;
+      }
+      .toast.show { transform: translate(-50%, 0); }
+    </style>
+    </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="মেনু খুলুন">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+        </button>
+        <a class="brand" href="#top" aria-label="Nuaim Shop — হোম">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-10 4.5-1.8 8-1 8-1s.3 4-1 8c-1.7 5-4.5 8.5-8 10Z"/><path d="M4 21c2-5 6-9 11-11"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">NUIM <span class="shop">SHOP</span></span>
+            <span class="brand-sub" style="display:block">খাঁটি অর্গানিক খাবার</span>
+          </span>
+        </a>
+        <button class="icon-btn" id="basketBtn" type="button" aria-label="আমার কার্ট দেখুন">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+          <span class="cart-badge" id="basketCount">০</span>
+        </button>
+      </div>
+      <div class="searchbar" id="searchbar">
+        <div class="wrap">
+          <input type="search" id="searchInput" placeholder="পণ্য খুঁজুন — যেমন: মধু, তেল, ঘি…" aria-label="পণ্য খুঁজুন" />
+        </div>
+      </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <nav class="drawer" id="drawer" aria-label="প্রধান মেনু">
+      <div class="drawer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-10 4.5-1.8 8-1 8-1s.3 4-1 8c-1.7 5-4.5 8.5-8 10Z"/><path d="M4 21c2-5 6-9 11-11"/></svg>
+        </span>
+        <span class="brand-name">NUIM <span class="shop">SHOP</span></span>
+      </div>
+      <a href="#top">হোম</a>
+      <a href="#categories">ক্যাটাগরি</a>
+      <a href="#products">সব পণ্য</a>
+      <a href="#basket">আমার কার্ট ও অর্ডার</a>
+      <a href="#why">কেন আমরা</a>
+      <a href="#order">কীভাবে অর্ডার</a>
+      <a href="#faq">জিজ্ঞাসা</a>
+      <a href="/admin/">অ্যাডমিন লগইন</a>
+    </nav>
+
+    <main id="top">
+      <!-- BANNER -->
+      <div class="wrap banner-wrap">
+        <section class="banner">
+          <img class="bg" src="assets/hero.jpg" alt="" fetchpriority="high" />
+          <div class="banner-in">
+            <span class="kicker" data-text="hero_kicker">১০০% অর্গানিক · ভেজালমুক্ত</span>
+            <h1 data-text="hero_title">প্রকৃতির খাঁটি স্বাদ, সরাসরি আপনার ঘরে</h1>
+            <p class="lead" data-text="hero_lead">Nuaim Shop-এ পাবেন যত্নে বাছাই করা খাঁটি মধু, প্রিমিয়াম খেজুর, ঘানিতে ভাঙানো সরিষার তেল, সুগন্ধি চাল, বিশুদ্ধ মসলা আর ঐতিহ্যবাহী ঘি — কোনো ভেজাল নয়, কোনো আপস নয়।</p>
+            <div class="hero-cta">
+              <a class="btn btn-orange" href="#products">পণ্য দেখুন</a>
+              <button class="btn btn-wa" type="button" data-wa-general>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+                WhatsApp-এ অর্ডার করুন
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRUST STRIP -->
+        <section class="strip" aria-label="আমাদের সুবিধা">
+          <div class="strip-in">
+            <div class="strip-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg>
+              <div><b>খাঁটি পণ্যে যত্ন</b><span>প্রতিটি পণ্য বাছাই করে সংগ্রহ করা হয়</span></div>
+            </div>
+            <div class="strip-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>
+              <div><b>ঘরে বসে অর্ডার</b><span>ওয়েবসাইটের ফর্মে বা WhatsApp-এ অর্ডার করুন</span></div>
+            </div>
+            <div class="strip-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.586 8.586a2 2 0 0 0 2.828 0l7.172-7.172a2 2 0 0 0 0-2.828Z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+              <div><b>দাম জানুন সহজে</b><span>অর্ডারের সময় দাম ও বিস্তারিত জেনে নিন</span></div>
+            </div>
+            <div class="strip-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              <div><b>সহজ অর্ডার</b><span>কয়েকটি ক্লিকেই অর্ডার সম্পন্ন</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CATEGORIES -->
+      <section class="section" id="categories" style="padding-bottom:.4rem">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>ক্যাটাগরিসমূহ</h2>
+          </div>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="section" id="products" style="padding-top:1.2rem">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker" data-text="products_kicker">আমাদের সংগ্রহ</span>
+            <h2 data-text="products_title">সব পণ্য এক জায়গায়</h2>
+            <p data-text="products_intro">পছন্দের পণ্য কার্টে যোগ করুন, তারপর ওয়েবসাইটেই অর্ডার জমা দিন — অথবা এক ক্লিকে WhatsApp-এও পাঠাতে পারবেন। প্রতিটি পণ্যের পাশের সবুজ বাটন দিয়েও সরাসরি সেই পণ্যটির অর্ডার করা যাবে।</p>
+          </div>
+          <div class="grid" id="productGrid" aria-hidden="true">
+            <div class="skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line short"></div><div class="sk-btn"></div></div></div>
+            <div class="skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line short"></div><div class="sk-btn"></div></div></div>
+            <div class="skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line short"></div><div class="sk-btn"></div></div></div>
+            <div class="skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line short"></div><div class="sk-btn"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BASKET / ORDER -->
+      <section class="section" id="basket" style="padding-top:0">
+        <div class="wrap">
+          <div class="basket">
+            <span class="kicker">আমার কার্ট</span>
+            <h2 data-text="basket_title">কার্ট তৈরি করুন, অর্ডার করুন</h2>
+            <p class="sub" data-text="basket_intro">উপরের পণ্যগুলো থেকে পছন্দমতো কার্টে যোগ করুন, পরিমাণ ঠিক করুন — তারপর নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে ওয়েবসাইটেই অর্ডার জমা দিন, অথবা WhatsApp-এও পাঠাতে পারবেন।</p>
+
+            <div class="basket-empty" id="basketEmpty">আপনার কার্ট এখনো খালি। পণ্যের কার্ড থেকে “কার্টে যোগ করুন” চাপুন।</div>
+            <ul class="basket-list" id="basketList"></ul>
+
+            <div class="order-form">
+              <label>আপনার নাম
+                <input type="text" id="custName" autocomplete="name" placeholder="নাম লিখুন" />
+              </label>
+              <label>মোবাইল নম্বর
+                <input type="tel" id="custPhone" autocomplete="tel" placeholder="01XXXXXXXXX" />
+              </label>
+              <label>ঠিকানা
+                <textarea id="custAddress" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea>
+              </label>
+              <label>ইমেইল (ঐচ্ছিক — অর্ডারের কপি ইমেইলে পেতে)
+                <input type="email" id="custEmail" autocomplete="email" placeholder="you@example.com" />
+              </label>
+            </div>
+
+            <div class="basket-actions">
+              <button class="btn btn-orange" type="button" id="orderBtn">ওয়েবসাইটে অর্ডার করুন</button>
+              <button class="btn btn-wa" type="button" id="sendWaBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+                WhatsApp-এ পাঠান
+              </button>
+              <button class="btn btn-outline" type="button" id="copyBtn">অর্ডারের লেখা কপি করুন</button>
+            </div>
+            <div class="wa-note" id="waNote" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY + HOW -->
+      <section class="section" id="why" style="padding-top:.5rem">
+        <div class="wrap why-grid">
+          <div>
+            <div class="section-head" style="text-align:left;margin:0 0 1.1rem">
+              <span class="kicker">কেন Nuaim Shop</span>
+              <h2 data-text="why_title">খাঁটি খাবারে কোনো আপস নয়</h2>
+            </div>
+            <div class="why-list">
+              <div class="why-item">
+                <span class="why-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8.5 11 2 2 3.5-3.5"/></svg></span>
+                <div><b>উৎস থেকে যাচাই করা</b><p>প্রতিটি পণ্য সংগ্রহের আগে উৎস ও মান যাচাই করি, যাতে আপনার ঘরে পৌঁছায় শুধু সেরাটাই।</p></div>
+              </div>
+              <div class="why-item">
+                <span class="why-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+                <div><b>কোনো কৃত্রিম কিছু নয়</b><p>রং, প্রিজারভেটিভ বা কৃত্রিম ঘ্রাণ — এসবের কোনোটাই আমাদের পণ্যে পাবেন না।</p></div>
+              </div>
+              <div class="why-item">
+                <span class="why-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></span>
+                <div><b>যত্নে প্যাকেজিং</b><p>মধু ও ঘি কাঁচের জারে, বাকি পণ্য ফুড-গ্রেড প্যাকেজিংয়ে — যাতে মান ও ঘ্রাণ অটুট থাকে।</p></div>
+              </div>
+              <div class="why-item">
+                <span class="why-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg></span>
+                <div><b>প্রশ্ন থাকলে পাশে আছি</b><p>পণ্য নিয়ে যেকোনো প্রশ্ন বা সমস্যা থাকলে ফোনে বা WhatsApp-এ জানান — আমরা যথাসাধ্য সাহায্য করবো।</p></div>
+              </div>
+            </div>
+          </div>
+          <div id="order">
+            <div class="section-head" style="text-align:left;margin:0 0 1.1rem">
+              <span class="kicker">অর্ডার প্রক্রিয়া</span>
+              <h2 data-text="steps_title">কীভাবে অর্ডার করবেন</h2>
+            </div>
+            <div class="steps">
+              <div class="step"><span class="step-num" aria-hidden="true"></span><div><b>পণ্য বেছে কার্টে যোগ করুন</b><p>পছন্দের পণ্যগুলো “কার্টে যোগ করুন” বাটনে চেপে নিন, চাইলে প্রতিটি পণ্যের পাশের WhatsApp বাটন দিয়েও সরাসরি অর্ডার করা যাবে।</p></div></div>
+              <div class="step"><span class="step-num" aria-hidden="true"></span><div><b>ওয়েবসাইটে অর্ডার জমা দিন বা WhatsApp-এ পাঠান</b><p>নাম, মোবাইল নম্বর ও ঠিকানা লিখে “ওয়েবসাইটে অর্ডার করুন” বাটনে চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে। চাইলে একই অর্ডার WhatsApp-এও পাঠাতে পারবেন।</p></div></div>
+              <div class="step"><span class="step-num" aria-hidden="true"></span><div><b>অর্ডার নিশ্চিত করুন</b><p>আমরা ফোনে বা WhatsApp-এ আপনার অর্ডারটি নিশ্চিত করবো এবং দাম ও ডেলিভারির বিস্তারিত জানিয়ে দেবো।</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq" style="padding-top:.5rem">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">সাধারণ জিজ্ঞাসা</span>
+            <h2 data-text="faq_title">আপনার প্রশ্নের উত্তর</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>পণ্য সত্যিই খাঁটি কিনা বুঝবো কীভাবে?</summary>
+              <p>আমরা প্রতিটি পণ্য যত্নে বাছাই করে সংগ্রহ করি, যাতে মান নিয়ে আপনাকে ভাবতে না হয়। কোনো পণ্য সম্পর্কে আরও জানতে চাইলে WhatsApp-এ জিজ্ঞেস করলেই বিস্তারিত জানিয়ে দেবো।</p>
+            </details>
+            <details>
+              <summary>ডেলিভারি পেতে কতদিন লাগবে?</summary>
+              <p>অর্ডার নিশ্চিত হওয়ার পর যত দ্রুত সম্ভব পণ্য পাঠিয়ে দেওয়া হয়। ডেলিভারির সময় এলাকা অনুযায়ী ভিন্ন হতে পারে — অর্ডারের সময় ফোনে বা WhatsApp-এ সেটা জানিয়ে দেওয়া হবে।</p>
+            </details>
+            <details>
+              <summary>পেমেন্ট কীভাবে করবো?</summary>
+              <p>পেমেন্টের উপায় অর্ডারের সময় ফোনে বা WhatsApp-এ জানিয়ে দেওয়া হবে, যাতে আপনি সুবিধামতো পদ্ধতি বেছে নিতে পারেন।</p>
+            </details>
+            <details>
+              <summary>দাম জানবো কীভাবে?</summary>
+              <p>ওয়েবসাইটে অর্ডার করলেই আমরা ফোনে বা WhatsApp-এ প্রতিটি পণ্যের দামসহ মোট হিসাব জানিয়ে দেবো। দাম ও বর্তমান স্টক জানতে WhatsApp-এও মেসেজ করতে পারেন।</p>
+            </details>
+            <details>
+              <summary>পণ্যে সমস্যা থাকলে কী হবে?</summary>
+              <p>ভাঙা বা নষ্ট পণ্য পেলে ফোনে বা WhatsApp-এ ছবিসহ জানান — আমরা দ্রুত সমাধানের জন্য আপনার সঙ্গে যোগাযোগ করবো।</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" style="padding-top:.5rem">
+        <div class="wrap">
+          <div class="contact-card">
+            <span class="wa-big" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            </span>
+            <div>
+              <h3 data-text="contact_title">ওয়েবসাইটে বা WhatsApp-এ অর্ডার নেওয়া হয়</h3>
+              <p data-text="contact_text">ওয়েবসাইটের অর্ডার ফর্ম দিয়েই এখন অর্ডার করা যাচ্ছে। আমাদের WhatsApp নম্বরটি এখানে খুব শীঘ্রই যোগ করা হবে — নম্বর যোগ হলেই এই পেজের WhatsApp বাটনগুলো সরাসরি চ্যাটেও অর্ডার পাঠাবে।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <span class="brand-name">Nuaim Shop</span>
+          <small data-text="footer_about">খাঁটি অর্গানিক খাবার — মধু, খেজুর, সরিষার তেল, চাল, মসলা ও ঘি।</small>
+          <small>© <span id="year"></span> Nuaim Shop · সর্বস্বত্ব সংরক্ষিত</small>
+        </div>
+        <nav aria-label="ফুটার মেনু">
+          <a href="#products">পণ্য</a>
+          <a href="#basket">কার্ট ও অর্ডার</a>
+          <a href="#why">কেন আমরা</a>
+          <a href="#faq">জিজ্ঞাসা</a>
+        </nav>
+      </div>
+      <div style="margin-top:1.2rem;background:#fff;color:#14213a;text-align:center;padding:10px 12px;border-top:2px solid #e7e2d2">
+        <div style="font-size:15px;font-weight:700">Made by <a href="https://baijidsarker420-bit.github.io/zorvexa-bd/" target="_blank" rel="noopener" style="color:#1c7a3d;text-decoration:none">Zorvexa BD</a></div>
+        <div style="font-size:13.5px;margin-top:2px">আপনার দোকানের ওয়েবসাইট বানাতে <a href="https://baijidsarker420-bit.github.io/zorvexa-bd/" target="_blank" rel="noopener" style="color:#14213a;font-weight:600">ওয়েবসাইট দেখুন</a> অথবা কল করুন: <a href="tel:+8801609114365" style="color:#14213a;font-weight:700">01609-114365</a></div>
+      </div>
+    </footer>
+
+    <!-- floating cart -->
+    <button class="float-cart" id="floatCart" type="button" aria-label="আমার কার্ট দেখুন">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+      <span class="fc-count" id="floatCartCount">০ টি পণ্য</span>
+      <span class="fc-total" id="floatCartTotal"></span>
+    </button>
+
+    <!-- floating WhatsApp -->
+    <button class="float-wa" type="button" data-wa-general aria-label="WhatsApp-এ মেসেজ করুন">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+    </button>
+
+    <!-- bottom nav -->
+    <nav class="bottom-nav" aria-label="নিচের মেনু">
+      <a href="#top">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>
+        হোম
+      </a>
+      <a href="#categories">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+        ক্যাটাগরি
+      </a>
+      <button type="button" id="navCartBtn">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+        কার্ট
+        <span class="nav-badge" id="navCartCount">০</span>
+      </button>
+      <button type="button" id="navSearchBtn">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        খুঁজুন
+      </button>
+      <button type="button" data-wa-general>
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        WhatsApp
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+      firebase.initializeApp({
+        apiKey: "AIzaSyCj4uxThY_AOL4DMNQgB5PW1fCp7Er-UYg",
+        authDomain: "nuim-shop.firebaseapp.com",
+        projectId: "nuim-shop",
+        storageBucket: "nuim-shop.firebasestorage.app",
+        messagingSenderId: "974388591662",
+        appId: "1:974388591662:web:d48d186ac63ee49efef3bf"
+      });
+      var DB = firebase.firestore();
+    </script>
+    <script>
+      var WHATSAPP_NUMBER = "";
+      var NOTIFY_EMAIL = "baijidsarker420@gmail.com";
+      var bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return bnDigits[+d]; }); }
+
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+      }
+
+      // ---------- drawer menu ----------
+      var drawer = document.getElementById("drawer");
+      var drawerOverlay = document.getElementById("drawerOverlay");
+      function setDrawer(open) {
+        drawer.classList.toggle("open", open);
+        drawerOverlay.classList.toggle("open", open);
+      }
+      document.getElementById("menuBtn").addEventListener("click", function () { setDrawer(true); });
+      drawerOverlay.addEventListener("click", function () { setDrawer(false); });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { setDrawer(false); });
+      });
+
+      // ---------- search ----------
+      var searchQuery = "";
+      var activeCat = "all";
+      function applyFilters() {
+        document.querySelectorAll("#productGrid .card").forEach(function (card) {
+          var catOk = activeCat === "all" || card.getAttribute("data-cat") === activeCat;
+          var q = searchQuery.trim().toLowerCase();
+          var nameOk = !q ||
+            (card.getAttribute("data-name") || "").toLowerCase().indexOf(q) !== -1 ||
+            (card.getAttribute("data-name-en") || "").toLowerCase().indexOf(q) !== -1;
+          card.hidden = !(catOk && nameOk);
+        });
+      }
+      var searchbar = document.getElementById("searchbar");
+      var searchInput = document.getElementById("searchInput");
+      document.getElementById("navSearchBtn").addEventListener("click", function () {
+        searchbar.classList.toggle("open");
+        if (searchbar.classList.contains("open")) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(function () { searchInput.focus(); }, 350);
+        } else {
+          searchQuery = ""; searchInput.value = ""; applyFilters();
+        }
+      });
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value;
+        applyFilters();
+        if (searchQuery.trim()) document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+      });
+
+      function openWhatsApp(text) {
+        if (WHATSAPP_NUMBER) {
+          window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
+          return true;
+        }
+        return false;
+      }
+      var waNote = document.getElementById("waNote");
+      function showWaPending() {
+        waNote.innerHTML = "আপনার অর্ডারটি ওয়েবসাইটে জমা হয়েছে। আমাদের WhatsApp নম্বরটি শীঘ্রই এখানে যোগ করা হবে — নম্বর চালু হলেই এই বাটন সরাসরি WhatsApp চ্যাটেও অর্ডার পাঠাবে।";
+        waNote.classList.add("show");
+        waNote.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      // অর্ডার ওয়েবসাইটের অ্যাডমিন প্যানেলে জমা করা
+      function custInfo() {
+        return {
+          name: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          address: document.getElementById("custAddress").value.trim()
+        };
+      }
+      function recordOrder(text, items) {
+        var c = custInfo();
+        return DB.collection("orders").add({
+          name: c.name, phone: c.phone, address: c.address,
+          email: (document.getElementById("custEmail").value || "").trim(),
+          items: items || [], message: text, status: "new",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      function emailOrder(text) {
+        var c = custInfo();
+        var payload = {
+          _subject: "Nuaim Shop — নতুন অর্ডার",
+          _template: "table",
+          _captcha: "false",
+          name: c.name || "",
+          phone: c.phone || "",
+          address: c.address || "",
+          order: text
+        };
+        var em = (document.getElementById("custEmail").value || "").trim();
+        if (em) {
+          payload.email = em;
+          payload._autoresponse = "ধন্যবাদ! Nuaim Shop-এ আপনার অর্ডারটি আমরা পেয়েছি। শীঘ্রই ফোনে বা WhatsApp-এ যোগাযোগ করে অর্ডারটি নিশ্চিত করা হবে।\n\nআপনার অর্ডার:\n" + text;
+        }
+        fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      }
+      function basketItems() {
+        var arr = [];
+        for (var k in basket) arr.push({ name: basket[k].name, qty: basket[k].qty, unit: basket[k].unit });
+        return arr;
+      }
+
+      // ---------- basket / cart (in-memory only) ----------
+      var basket = {};
+      var basketList = document.getElementById("basketList");
+      var basketEmpty = document.getElementById("basketEmpty");
+
+      function basketTotalQty() { var t = 0; for (var k in basket) t += basket[k].qty; return t; }
+      function basketTotalPrice() {
+        var total = 0, complete = true, any = false;
+        for (var k in basket) {
+          any = true;
+          if (basket[k].price) total += basket[k].price * basket[k].qty;
+          else complete = false;
+        }
+        return (any && complete) ? total : null;
+      }
+      function orderText() {
+        var lines = ["আসসালামু আলাইকুম! Nuaim Shop থেকে অর্ডার করতে চাই:", ""];
+        var i = 1;
+        for (var k in basket) {
+          var it = basket[k];
+          lines.push(bn(i) + ". " + it.name + " — " + bn(it.qty) + " " + it.unit);
+          i++;
+        }
+        lines.push("",
+          "নাম: " + (document.getElementById("custName").value || ""),
+          "মোবাইল: " + (document.getElementById("custPhone").value || ""),
+          "ঠিকানা: " + (document.getElementById("custAddress").value || ""));
+        return lines.join("\n");
+      }
+      function renderBasket() {
+        basketList.innerHTML = "";
+        var ids = Object.keys(basket);
+        basketEmpty.style.display = ids.length ? "none" : "block";
+        ids.forEach(function (id) {
+          var it = basket[id];
+          var li = document.createElement("li");
+          li.className = "basket-item";
+          li.innerHTML =
+            '<span class="name"></span>' +
+            '<span class="qty"><span class="unit"></span>' +
+            '<button type="button" data-dec aria-label="পরিমাণ কমান">−</button>' +
+            '<span class="n"></span>' +
+            '<button type="button" data-inc aria-label="পরিমাণ বাড়ান">+</button></span>' +
+            '<button type="button" class="remove-btn" data-remove aria-label="কার্ট থেকে সরান">' +
+            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>';
+          li.querySelector(".name").textContent = it.name;
+          li.querySelector(".unit").textContent = it.unit;
+          li.querySelector(".n").textContent = bn(it.qty);
+          li.querySelector("[data-inc]").addEventListener("click", function () { it.qty++; renderBasket(); syncAddButtons(); });
+          li.querySelector("[data-dec]").addEventListener("click", function () {
+            it.qty--;
+            if (it.qty <= 0) delete basket[id];
+            renderBasket(); syncAddButtons();
+          });
+          li.querySelector("[data-remove]").addEventListener("click", function () {
+            delete basket[id]; renderBasket(); syncAddButtons(); toast("কার্ট থেকে সরানো হয়েছে");
+          });
+          basketList.appendChild(li);
+        });
+        var totalQty = basketTotalQty();
+        document.getElementById("basketCount").textContent = bn(totalQty);
+        document.getElementById("navCartCount").textContent = bn(totalQty);
+        document.getElementById("floatCartCount").textContent = bn(totalQty) + " টি পণ্য";
+        var totalPrice = basketTotalPrice();
+        document.getElementById("floatCartTotal").textContent =
+          totalPrice !== null ? "৳" + bn(totalPrice.toLocaleString("en-IN")) : "";
+      }
+      var CART_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>';
+      function syncAddButtons() {
+        document.querySelectorAll("[data-add]").forEach(function (btn) {
+          var card = btn.closest(".card");
+          var inList = !!basket[card.getAttribute("data-id")];
+          btn.classList.toggle("added", inList);
+          btn.innerHTML = CART_SVG + (inList ? "কার্টে যোগ হয়েছে ✓" : "কার্টে যোগ করুন");
+        });
+      }
+
+      // ---------- products (অ্যাডমিন প্যানেল থেকে আসে) ----------
+      var WA_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>';
+      function renderProducts(products) {
+        var grid = document.getElementById("productGrid");
+        grid.innerHTML = "";
+        products.forEach(function (p) {
+          if (p.available === false) return;
+          var card = document.createElement("article");
+          card.className = "card";
+          card.setAttribute("data-cat", p.category || "sweet");
+          card.setAttribute("data-id", p.id);
+          card.setAttribute("data-name", p.name_bn);
+          card.setAttribute("data-name-en", p.name_en || "");
+          card.setAttribute("data-unit", p.unit || "");
+          card.setAttribute("data-price", p.price || "");
+          var pills = (p.pills || []).map(function () { return '<span class="pill"></span>'; }).join("");
+          card.innerHTML =
+            '<div class="card-img"><img alt="" loading="lazy" /><span class="tag"></span></div>' +
+            '<div class="card-body"><h3></h3><p></p>' +
+            '<div class="card-meta">' + pills + '</div>' +
+            '<div class="card-actions">' +
+            '<button class="add-btn" type="button" data-add></button>' +
+            '<button class="wa-btn" type="button" data-wa-product aria-label="WhatsApp-এ অর্ডার করুন">' + WA_SVG + '</button>' +
+            '</div></div>';
+          var img = card.querySelector("img");
+          img.src = p.image; img.alt = p.alt || p.name_bn;
+          if (p.contain) img.className = "contain";
+          card.querySelector(".tag").textContent = p.tag || "";
+          var h3 = card.querySelector("h3");
+          h3.textContent = p.name_bn;
+          if (p.name_en) {
+            var en = document.createElement("span");
+            en.className = "en"; en.textContent = p.name_en;
+            h3.appendChild(en);
+          }
+          card.querySelector(".card-body p").textContent = p.description || "";
+          if (p.price) {
+            var row = document.createElement("div");
+            row.className = "price-row";
+            var priceEl = document.createElement("span");
+            priceEl.className = "price";
+            priceEl.textContent = "৳" + bn(Number(p.price).toLocaleString("en-IN"));
+            row.appendChild(priceEl);
+            if (p.unit) {
+              var unitEl = document.createElement("span");
+              unitEl.className = "price-unit";
+              unitEl.textContent = "/ " + p.unit;
+              row.appendChild(unitEl);
+            }
+            card.querySelector(".card-body").insertBefore(row, card.querySelector(".card-meta"));
+          }
+          var pillEls = card.querySelectorAll(".pill");
+          (p.pills || []).forEach(function (t, i) { if (pillEls[i]) pillEls[i].textContent = t; });
+          grid.appendChild(card);
+        });
+        initProductBindings();
+        fillCategoryImages(products);
+        applyFilters();
+      }
+      function fillCategoryImages(products) {
+        document.querySelectorAll(".cat-card").forEach(function (btn) {
+          var cat = btn.getAttribute("data-filter");
+          var img = btn.querySelector("img");
+          if (!img) return;
+          if (cat === "all") { img.src = "assets/hero.jpg"; return; }
+          for (var i = 0; i < products.length; i++) {
+            if (products[i].category === cat && products[i].image && products[i].available !== false) {
+              img.src = products[i].image;
+              return;
+            }
+          }
+          img.src = "assets/hero.jpg";
+        });
+      }
+      function initProductBindings() {
+        document.querySelectorAll("[data-add]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var card = btn.closest(".card");
+            var id = card.getAttribute("data-id");
+            if (basket[id]) { delete basket[id]; toast("কার্ট থেকে সরানো হয়েছে"); }
+            else {
+              basket[id] = {
+                name: card.getAttribute("data-name"),
+                unit: card.getAttribute("data-unit"),
+                qty: 1,
+                price: Number(card.getAttribute("data-price")) || 0
+              };
+              toast(card.getAttribute("data-name") + " কার্টে যোগ হয়েছে");
+            }
+            renderBasket(); syncAddButtons();
+          });
+        });
+        document.querySelectorAll("[data-wa-product]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var card = btn.closest(".card");
+            var text = "আসসালামু আলাইকুম! Nuaim Shop থেকে অর্ডার করতে চাই:\n\n১. " + card.getAttribute("data-name") + " — ১ " + card.getAttribute("data-unit") + "\n\nনাম: " + (document.getElementById("custName").value || "") + "\nমোবাইল: " + (document.getElementById("custPhone").value || "") + "\nঠিকানা: " + (document.getElementById("custAddress").value || "");
+            recordOrder(text, [{ name: card.getAttribute("data-name"), qty: 1, unit: card.getAttribute("data-unit") }]).catch(function () {});
+            if (!openWhatsApp(text)) {
+              document.getElementById("basket").scrollIntoView({ behavior: "smooth" });
+              showWaPending();
+            } else { toast("অর্ডারটি ওয়েবসাইটে জমা হয়েছে"); }
+          });
+        });
+        syncAddButtons();
+      }
+
+      document.querySelectorAll("[data-wa-general]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = "আসসালামু আলাইকুম! Nuaim Shop থেকে অর্ডার করতে চাই।";
+          if (!openWhatsApp(text)) {
+            document.getElementById("basket").scrollIntoView({ behavior: "smooth" });
+            showWaPending();
+          }
+        });
+      });
+      function goBasket() { document.getElementById("basket").scrollIntoView({ behavior: "smooth" }); }
+      document.getElementById("basketBtn").addEventListener("click", goBasket);
+      document.getElementById("floatCart").addEventListener("click", goBasket);
+      document.getElementById("navCartBtn").addEventListener("click", goBasket);
+      document.getElementById("orderBtn").addEventListener("click", function () {
+        if (!Object.keys(basket).length) { toast("আগে কার্টে অন্তত একটি পণ্য যোগ করুন"); return; }
+        var c = custInfo();
+        if (!c.name || !c.phone) { toast("অর্ডারের জন্য আপনার নাম ও মোবাইল নম্বর লিখুন"); document.getElementById("custName").focus(); return; }
+        var btn = document.getElementById("orderBtn");
+        btn.disabled = true; btn.textContent = "পাঠানো হচ্ছে…";
+        recordOrder(orderText(), basketItems()).then(function () {
+          emailOrder(orderText());
+          basket = {}; renderBasket(); syncAddButtons();
+          waNote.innerHTML = "ধন্যবাদ! আপনার অর্ডারটি ওয়েবসাইটে জমা হয়েছে। আমরা শীঘ্রই ফোনে বা WhatsApp-এ যোগাযোগ করে অর্ডারটি নিশ্চিত করবো।";
+          waNote.classList.add("show");
+          toast("অর্ডার সফলভাবে জমা হয়েছে");
+        }).catch(function () {
+          toast("দুঃখিত, আবার চেষ্টা করুন");
+        }).then(function () {
+          btn.disabled = false; btn.textContent = "ওয়েবসাইটে অর্ডার করুন";
+        });
+      });
+      document.getElementById("sendWaBtn").addEventListener("click", function () {
+        if (!Object.keys(basket).length) { toast("আগে কার্টে অন্তত একটি পণ্য যোগ করুন"); return; }
+        var text = orderText();
+        recordOrder(text, basketItems()).catch(function () {});
+        emailOrder(text);
+        if (!openWhatsApp(text)) showWaPending();
+        else toast("অর্ডারটি ওয়েবসাইটেও জমা হয়েছে");
+      });
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        if (!Object.keys(basket).length) { toast("আগে কার্টে অন্তত একটি পণ্য যোগ করুন"); return; }
+        var text = orderText();
+        function done() { toast("অর্ডারের লেখা কপি হয়েছে — WhatsApp-এ পেস্ট করে পাঠান"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("year").textContent = bn(new Date().getFullYear());
+      renderBasket();
+
+      var DEFAULT_CATEGORIES = [
+        { id: "sweet", name_bn: "মিষ্টি ও ফল" },
+        { id: "oil", name_bn: "তেল ও ঘি" },
+        { id: "grain", name_bn: "চাল ও মসলা" }
+      ];
+      function renderCategories(cats) {
+        var box = document.getElementById("catGrid");
+        box.innerHTML = "";
+        var all = [{ id: "all", name_bn: "সব পণ্য" }].concat(cats);
+        all.forEach(function (c) {
+          var b = document.createElement("button");
+          b.className = "cat-card"; b.type = "button";
+          b.setAttribute("data-filter", c.id);
+          b.setAttribute("aria-pressed", c.id === activeCat ? "true" : "false");
+          b.innerHTML = '<span class="cat-img"><img alt="" loading="lazy" src="assets/hero.jpg" /></span><span class="cat-name"></span>';
+          b.querySelector(".cat-name").textContent = c.name_bn;
+          b.querySelector("img").alt = c.name_bn;
+          b.addEventListener("click", function () {
+            activeCat = c.id;
+            document.querySelectorAll(".cat-card").forEach(function (x) {
+              x.setAttribute("aria-pressed", x.getAttribute("data-filter") === activeCat ? "true" : "false");
+            });
+            applyFilters();
+            document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+          });
+          box.appendChild(b);
+        });
+      }
+
+      // আগেরবারের লেখা/ক্যাটাগরি/পণ্য সঙ্গে সঙ্গে দেখানো, যাতে খোলার সময় লেখা বদলানোর ঝলক না দেখা যায়
+      function cacheGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+      function cacheSave(k, v) { try { var s = JSON.stringify(v); if (s.length < 2000000) localStorage.setItem(k, s); } catch (e) {} }
+      function applyContent(c) {
+        if (!c) return;
+        document.querySelectorAll("[data-text]").forEach(function (el) {
+          var k = el.getAttribute("data-text");
+          if (c[k]) el.textContent = c[k];
+        });
+      }
+      var cachedCats = cacheGet("nuim_cats");
+      renderCategories(cachedCats && cachedCats.length ? cachedCats : DEFAULT_CATEGORIES);
+      applyContent(cacheGet("nuim_content"));
+      var cachedProducts = cacheGet("nuim_products");
+      if (cachedProducts && cachedProducts.length) renderProducts(cachedProducts);
+
+      // সেটিংস ও পণ্য লোড (অ্যাডমিন প্যানেল থেকে; না পেলে সংরক্ষিত তালিকা)
+      DB.collection("settings").doc("main").get().then(function (doc) {
+        if (doc.exists && doc.data().notify_email) NOTIFY_EMAIL = String(doc.data().notify_email);
+        if (doc.exists && doc.data().whatsapp_number) {
+          WHATSAPP_NUMBER = String(doc.data().whatsapp_number).replace(/[^0-9]/g, "");
+        } else {
+          return fetch("_data/settings.json").then(function (r) { return r.json(); }).then(function (s) {
+            if (s && s.whatsapp_number) WHATSAPP_NUMBER = String(s.whatsapp_number).replace(/[^0-9]/g, "");
+          });
+        }
+      }).catch(function () {});
+      function resolveImages(arr) {
+        var ids = {};
+        arr.forEach(function (p) { if ((p.image || "").indexOf("imgdoc:") === 0) ids[p.image.slice(7)] = true; });
+        var keys = Object.keys(ids);
+        if (!keys.length) return Promise.resolve(arr);
+        return Promise.all(keys.map(function (k) {
+          return DB.collection("images").doc(k).get().then(function (d) { return [k, d.exists ? d.data().data : ""]; }).catch(function () { return [k, ""]; });
+        })).then(function (pairs) {
+          var map = {};
+          pairs.forEach(function (pr) { map[pr[0]] = pr[1]; });
+          arr.forEach(function (p) {
+            if ((p.image || "").indexOf("imgdoc:") === 0) p.image = map[p.image.slice(7)] || "assets/hero.jpg";
+          });
+          return arr;
+        });
+      }
+      DB.collection("categories").orderBy("sort").get().then(function (csnap) {
+        var cats = [];
+        csnap.forEach(function (d) { var c = d.data(); c.id = d.id; cats.push(c); });
+        if (!cats.length) cats = DEFAULT_CATEGORIES;
+        renderCategories(cats);
+        cacheSave("nuim_cats", cats);
+        var cp = cacheGet("nuim_products");
+        if (cp && cp.length) fillCategoryImages(cp);
+      }).catch(function () {})
+      .then(function () {
+        return DB.collection("content").doc("main").get().then(function (doc) {
+          if (!doc.exists) return;
+          var c = doc.data();
+          applyContent(c);
+          cacheSave("nuim_content", c);
+        }).catch(function () {});
+      })
+      .then(function () { return DB.collection("products").orderBy("sort").get(); }).then(function (snap) {
+        if (!snap.empty) {
+          var arr = [];
+          snap.forEach(function (d) { var p = d.data(); p.id = d.id; arr.push(p); });
+          resolveImages(arr).then(function (resolved) {
+            renderProducts(resolved);
+            cacheSave("nuim_products", resolved);
+          });
+        } else {
+          return fetch("_data/products.json").then(function (r) { return r.json(); }).then(function (data) {
+            renderProducts(data.products || []);
+          });
+        }
+      }).catch(function () {
+        if (cachedProducts && cachedProducts.length) return;
+        fetch("_data/products.json").then(function (r) { return r.json(); }).then(function (data) {
+          renderProducts(data.products || []);
+        }).catch(function () {
+          document.getElementById("productGrid").innerHTML =
+            '<p class="grid-note">পণ্য লোড করা যায়নি — পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।</p>';
+        });
+      });
+    </script>
+<script>window.NUIM_LICENSE_ID = "nuaim-shop";</script>
+<script src="license-check.js"></script>
+</body>
+</html>

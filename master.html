@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>মাস্টার প্যানেল — ক্লায়েন্ট লাইসেন্স</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hind Siliguri", system-ui, sans-serif; background: #f6f4ef; color: #22301f; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 14px 48px; }
+  h1 { font-size: 22px; margin: 6px 0 2px; }
+  .sub { color: #5c6b57; font-size: 14px; margin: 0 0 18px; }
+  .card { background: #fff; border: 1px solid #e3ddcf; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+  input, textarea { width: 100%; padding: 10px; border: 1px solid #cfc8b4; border-radius: 8px; font-size: 15px; font-family: inherit; }
+  button { font-family: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 15px; font-weight: 600; }
+  .btn-main { background: #2e5b2e; color: #fff; width: 100%; }
+  .btn-small { padding: 7px 12px; font-size: 13px; }
+  .btn-on { background: #2e5b2e; color: #fff; }
+  .btn-off { background: #b3543f; color: #fff; }
+  .btn-ghost { background: #efece2; color: #22301f; }
+  .btn-del { background: #f6e3de; color: #8c3222; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .chips button { background: #efece2; padding: 7px 12px; font-size: 13px; }
+  .err { color: #b3261e; font-size: 14px; min-height: 18px; }
+  .ok { color: #2e5b2e; font-size: 14px; min-height: 18px; }
+  .hidden { display: none !important; }
+  .client { border: 1px solid #e3ddcf; border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fffdf7; }
+  .client h3 { margin: 0 0 4px; font-size: 17px; }
+  .meta { font-size: 13px; color: #5c6b57; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .b-on { background: #dff0d8; color: #24511f; }
+  .b-off { background: #f6e3de; color: #8c3222; }
+  .b-exp { background: #f6e3de; color: #8c3222; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .row input[type="date"] { width: auto; flex: 1; min-width: 150px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .logout { background: none; color: #5c6b57; font-size: 13px; padding: 4px 8px; }
+  a { color: #2e5b2e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <section id="loginView">
+    <h1>মাস্টার প্যানেল</h1>
+    <p class="sub">শুধু আপনার জন্য — ক্লায়েন্টের সাইটের মেয়াদ ও চালু/বন্ধ এখান থেকে নিয়ন্ত্রণ করুন।</p>
+    <div class="card">
+      <form id="loginForm">
+        <label for="loginPass">পাসওয়ার্ড</label>
+        <input type="password" id="loginPass" required autocomplete="current-password" />
+        <p class="err" id="loginErr"></p>
+        <p class="ok" id="loginOk"></p>
+        <button class="btn-main" id="loginBtn" type="submit">লগ ইন করুন</button>
+        <p style="text-align:center;margin:12px 0 0"><a href="#" id="forgotLink">পাসওয়ার্ড ভুলে গেছেন?</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <section id="panelView" class="hidden">
+    <div class="topbar">
+      <div>
+        <h1>মাস্টার প্যানেল</h1>
+        <p class="sub">লগ ইন: <span id="accEmail"></span></p>
+      </div>
+      <button class="logout" id="logoutBtn">লগ আউট</button>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:17px">নতুন ক্লায়েন্ট যোগ করুন</h2>
+      <label for="cName">ক্লায়েন্ট / দোকানের নাম</label>
+      <input id="cName" placeholder="যেমন: রহিম স্টোর" />
+      <label for="cSiteId">সাইট আইডি (ইংরেজিতে, ছোট হাতের — সাইট বানানোর সময় এই আইডিটাই ব্যবহার হবে)</label>
+      <input id="cSiteId" placeholder="যেমন: rahim-store" />
+      <label for="cUntil">মেয়াদ শেষের তারিখ</label>
+      <input type="date" id="cUntil" />
+      <label style="font-weight:400"><input type="checkbox" id="cForever" style="width:auto" /> মেয়াদ নেই — সবসময় চালু থাকবে</label>
+      <div class="chips">
+        <button type="button" data-months="1">আজ থেকে ১ মাস</button>
+        <button type="button" data-months="12">আজ থেকে ১ বছর</button>
+        <button type="button" data-months="15">আজ থেকে ১৫ মাস</button>
+      </div>
+      <label for="cNote">নোট (ঐচ্ছিক)</label>
+      <input id="cNote" placeholder="যেমন: ফোন নম্বর, ঠিকানা" />
+      <p class="err" id="addErr"></p>
+      <button class="btn-main" id="addBtn" style="margin-top:8px">ক্লায়েন্ট যোগ করুন</button>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:17px">ক্লায়েন্টের তালিকা</h2>
+      <p class="ok" id="panelMsg"></p>
+      <div id="clientList"><p class="meta">লোড হচ্ছে…</p></div>
+      <p class="meta" style="margin-top:10px">
+        মেয়াদ শেষ হলে ক্লায়েন্টের সাইটে নিজে থেকেই বন্ধের নোটিশ দেখাবে এবং অর্ডার বন্ধ হয়ে যাবে।
+        মেয়াদ শেষ হওয়ার ৭ দিন আগে থেকে সাইটে সতর্কবার্তাও দেখাবে।
+      </p>
+    </div>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyCj4uxThY_AOL4DMNQgB5PW1fCp7Er-UYg",
+    authDomain: "nuim-shop.firebaseapp.com",
+    projectId: "nuim-shop",
+    storageBucket: "nuim-shop.firebasestorage.app",
+    messagingSenderId: "974388591662",
+    appId: "1:974388591662:web:d48d186ac63ee49efef3bf"
+  });
+  var ADMIN_UID = "JiCddD08vNPwGyRFdIBsYN7arzG2";
+  var MASTER_UID = "rKk7lAVVKYZBBZdURa3adSBbosF3";
+  var auth = firebase.auth();
+  var DB = firebase.firestore();
+  var bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+  function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return bnDigits[+d]; }); }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function msg(t) { $("panelMsg").textContent = t || ""; if (t) setTimeout(function () { $("panelMsg").textContent = ""; }, 3500); }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function daysLeft(until) { var a = new Date(todayStr() + "T00:00:00"); var b = new Date(until + "T00:00:00"); return Math.round((b - a) / 86400000); }
+  function fmtDate(s) { if (!s) return "—"; var p = s.split("-"); return bn(p[2]) + "/" + bn(p[1]) + "/" + bn(p[0]); }
+
+  // ---------- auth (password-only, same account as the shop admin) ----------
+  auth.onAuthStateChanged(function (user) {
+    if (user && (user.uid === MASTER_UID || user.uid === ADMIN_UID)) {
+      $("accEmail").textContent = user.email;
+      $("loginView").classList.add("hidden");
+      $("panelView").classList.remove("hidden");
+      startPanel();
+    } else {
+      if (user) { auth.signOut(); $("loginErr").textContent = "এই অ্যাকাউন্ট দিয়ে এখানে ঢোকা যাবে না।"; }
+      $("panelView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+    }
+  });
+  var LOGIN_EMAILS = ["baijidsarker420+master@gmail.com"];
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("loginErr").textContent = ""; $("loginOk").textContent = "";
+    $("loginBtn").disabled = true; $("loginBtn").textContent = "লগ ইন হচ্ছে…";
+    var pass = $("loginPass").value;
+    var attempt = function (i) {
+      if (i >= LOGIN_EMAILS.length) {
+        $("loginErr").textContent = "লগ ইন হয়নি — পাসওয়ার্ড মিলছে না। আবার চেষ্টা করুন।";
+        $("loginBtn").disabled = false; $("loginBtn").textContent = "লগ ইন করুন";
+        return;
+      }
+      auth.signInWithEmailAndPassword(LOGIN_EMAILS[i], pass).catch(function () { attempt(i + 1); });
+    };
+    attempt(0);
+  });
+  $("forgotLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    $("loginErr").textContent = "";
+    auth.sendPasswordResetEmail(LOGIN_EMAILS[0]).then(function () {
+      $("loginOk").textContent = "পাসওয়ার্ড রিসেটের লিংক আপনার ইমেইলে পাঠানো হয়েছে।";
+    }).catch(function () { $("loginErr").textContent = "লিংক পাঠানো যায়নি — একটু পরে আবার চেষ্টা করুন।"; });
+  });
+  $("logoutBtn").addEventListener("click", function () { auth.signOut(); });
+
+  // ---------- quick period chips ----------
+  document.querySelectorAll(".chips button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = new Date();
+      d.setMonth(d.getMonth() + parseInt(b.getAttribute("data-months"), 10));
+      $("cUntil").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    });
+  });
+
+  // ---------- clients ----------
+  $("addBtn").addEventListener("click", function () {
+    $("addErr").textContent = "";
+    var name = $("cName").value.trim();
+    var siteId = $("cSiteId").value.trim().toLowerCase();
+    var forever = $("cForever").checked;
+    var until = forever ? "" : $("cUntil").value;
+    var note = $("cNote").value.trim();
+    if (!name) { $("addErr").textContent = "ক্লায়েন্টের নাম লিখুন।"; return; }
+    if (!/^[a-z0-9-]+$/.test(siteId)) { $("addErr").textContent = "সাইট আইডি ইংরেজি ছোট হাতের অক্ষর, সংখ্যা বা হাইফেন দিয়ে লিখুন।"; return; }
+    if (!forever && !until) { $("addErr").textContent = "মেয়াদ শেষের তারিখ বেছে নিন, অথবা “মেয়াদ নেই” বেছে নিন।"; return; }
+    DB.collection("licenses").doc(siteId).set({
+      name: name, activeUntil: until, enabled: true, note: note,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function () {
+      $("cName").value = ""; $("cSiteId").value = ""; $("cUntil").value = ""; $("cNote").value = ""; $("cForever").checked = false;
+      msg("ক্লায়েন্ট যোগ হয়েছে।");
+    }).catch(function () { $("addErr").textContent = "যোগ করা যায়নি — আবার চেষ্টা করুন।"; });
+  });
+
+  var started = false;
+  function startPanel() {
+    if (started) return; started = true;
+    DB.collection("licenses").orderBy("createdAt", "desc").onSnapshot(function (snap) {
+      var box = $("clientList");
+      if (snap.empty) { box.innerHTML = '<p class="meta">এখনো কোনো ক্লায়েন্ট যোগ করা হয়নি।</p>'; return; }
+      box.innerHTML = "";
+      snap.forEach(function (doc) {
+        var d = doc.data();
+        var unlimited = !d.activeUntil;
+        var left = unlimited ? 99999 : daysLeft(d.activeUntil);
+        var status, cls;
+        if (d.enabled === false) { status = "বন্ধ করা আছে"; cls = "b-off"; }
+        else if (left < 0) { status = "মেয়াদ শেষ"; cls = "b-exp"; }
+        else { status = "চালু আছে"; cls = "b-on"; }
+        var leftTxt = d.enabled === false ? "" :
+          unlimited ? "মেয়াদ নেই — সবসময় চালু" :
+          (left < 0 ? "মেয়াদ শেষ হয়েছে " + bn(Math.abs(left)) + " দিন আগে" :
+           left === 0 ? "আজই মেয়াদ শেষ" : "আর " + bn(left) + " দিন বাকি");
+        var div = document.createElement("div");
+        div.className = "client";
+        div.innerHTML =
+          "<h3>" + esc(d.name) + ' <span class="badge ' + cls + '">' + status + "</span></h3>" +
+          '<p class="meta">সাইট আইডি: ' + esc(doc.id) + " · মেয়াদ শেষ: " + (unlimited ? "নেই" : fmtDate(d.activeUntil)) + (leftTxt ? " · " + leftTxt : "") +
+          (d.note ? "<br>নোট: " + esc(d.note) : "") + "</p>" +
+          '<div class="row"><input type="date" value="' + esc(d.activeUntil || "") + '" id="date-' + doc.id + '">' +
+          '<label style="font-weight:400;font-size:13px"><input type="checkbox" id="forever-' + doc.id + '"' + (unlimited ? " checked" : "") + ' style="width:auto"> মেয়াদ নেই</label>' +
+          '<button class="btn-small btn-ghost" data-act="save" data-id="' + doc.id + '">মেয়াদ সংরক্ষণ</button></div>' +
+          '<div class="row">' +
+          (d.enabled === false
+            ? '<button class="btn-small btn-on" data-act="toggle" data-id="' + doc.id + '">চালু করুন</button>'
+            : '<button class="btn-small btn-off" data-act="toggle" data-id="' + doc.id + '">বন্ধ করুন</button>') +
+          '<button class="btn-small btn-del" data-act="del" data-id="' + doc.id + '">মুছে ফেলুন</button></div>';
+        box.appendChild(div);
+      });
+    });
+  }
+
+  $("clientList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    var id = b.getAttribute("data-id");
+    var act = b.getAttribute("data-act");
+    var ref = DB.collection("licenses").doc(id);
+    if (act === "save") {
+      var fv = $("forever-" + id);
+      if (fv && fv.checked) {
+        ref.update({ activeUntil: "" }).then(function () { msg("মেয়াদ তুলে দেওয়া হয়েছে — সাইট সবসময় চালু থাকবে।"); });
+        return;
+      }
+      var v = $("date-" + id).value;
+      if (!v) { msg("আগে তারিখ বেছে নিন, অথবা “মেয়াদ নেই” টিক দিন।"); return; }
+      ref.update({ activeUntil: v }).then(function () { msg("মেয়াদ সংরক্ষণ হয়েছে।"); });
+    } else if (act === "toggle") {
+      ref.get().then(function (doc) {
+        var now = !(doc.data().enabled === false);
+        ref.update({ enabled: !now ? true : false }).then(function () {
+          msg(!now ? "সাইট চালু করা হয়েছে।" : "সাইট বন্ধ করা হয়েছে।");
+        });
+      });
+    } else if (act === "del") {
+      if (confirm("এই ক্লায়েন্টের তথ্য মুছে ফেলতে চান?")) {
+        ref.delete().then(function () { msg("মুছে ফেলা হয়েছে।"); });
+      }
+    }
+  });
+</script>
+</body>
+</html>
