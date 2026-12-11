@@ -387,6 +387,13 @@
         max-width: calc(100% - 2rem); text-align: center;
       }
       .toast.show { transform: translate(-50%, 0); }
+          .cod-note {
+        margin: 1rem 0 0; padding: .7rem .9rem; border-radius: 12px; text-align: center;
+        background: #e9f7ee; color: #14532d; border: 1px solid #bfe6cc; font-size: .95rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        .cod-note { background: #123524; color: #a8d8b9; border-color: #1e4d33; }
+      }
     </style>
     </head>
   <body>
@@ -529,6 +536,7 @@
               </label>
             </div>
 
+            <p class="cod-note"><b>ক্যাশ অন ডেলিভারি</b> — পণ্য হাতে পেয়ে টাকা পরিশোধ করুন। অগ্রিম পেমেন্ট লাগবে না।</p>
             <div class="basket-actions">
               <button class="btn btn-orange" type="button" id="orderBtn">ওয়েবসাইটে অর্ডার করুন</button>
               <button class="btn btn-wa" type="button" id="sendWaBtn">
@@ -846,7 +854,8 @@
         lines.push("",
           "নাম: " + (document.getElementById("custName").value || ""),
           "মোবাইল: " + (document.getElementById("custPhone").value || ""),
-          "ঠিকানা: " + (document.getElementById("custAddress").value || ""));
+          "ঠিকানা: " + (document.getElementById("custAddress").value || ""),
+          "পেমেন্ট: ক্যাশ অন ডেলিভারি");
         return lines.join("\n");
       }
       function renderBasket() {
