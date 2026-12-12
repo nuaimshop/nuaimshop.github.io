@@ -113,8 +113,9 @@
       .brand-mark {
         width: 42px; height: 42px; border-radius: 12px; flex: none;
         background: var(--orange); color: #fff;
-        display: grid; place-items: center;
+        display: grid; place-items: center; overflow: hidden;
       }
+      .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .brand-name { font-weight: 700; font-size: 1.35rem; line-height: 1.1; letter-spacing: .01em; white-space: nowrap; }
       .brand-name .shop { color: var(--orange-deep); }
       .brand-sub { font-size: .75rem; color: var(--ink-faint); line-height: 1.2; text-align: center; }
@@ -439,9 +440,7 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
         </button>
         <a class="brand" href="#top" aria-label="Nuaim Shop — হোম" data-en-aria="Nuaim Shop — home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-10 4.5-1.8 8-1 8-1s.3 4-1 8c-1.7 5-4.5 8.5-8 10Z"/><path d="M4 21c2-5 6-9 11-11"/></svg>
-          </span>
+          <span class="brand-mark"><img src="assets/logo.jpg" alt="Nuaim Shop লোগো" /></span>
           <span>
             <span class="brand-name">NUAIM <span class="shop">SHOP</span></span>
             <span class="brand-sub" style="display:block" data-en="Pure organic food">খাঁটি অর্গানিক খাবার</span>
@@ -466,9 +465,7 @@
     <div class="drawer-overlay" id="drawerOverlay"></div>
     <nav class="drawer" id="drawer" aria-label="প্রধান মেনু" data-en-aria="Main menu">
       <div class="drawer-brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-10 4.5-1.8 8-1 8-1s.3 4-1 8c-1.7 5-4.5 8.5-8 10Z"/><path d="M4 21c2-5 6-9 11-11"/></svg>
-        </span>
+        <span class="brand-mark"><img src="assets/logo.jpg" alt="Nuaim Shop লোগো" /></span>
         <span class="brand-name">NUAIM <span class="shop">SHOP</span></span>
       </div>
       <a href="#top" data-en="Home">হোম</a>
