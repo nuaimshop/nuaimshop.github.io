@@ -17,6 +17,13 @@
       })();
     </script>
     <meta name="description" content="Nuaim Shop — খাঁটি অর্গানিক খাবারের দোকান। মধু, খেজুর, সরিষার তেল, চাল, মসলা ও ঘি।" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nuaim Shop — খাঁটি অর্গানিক খাবার" />
+    <meta property="og:description" content="খাঁটি মধু, খেজুর, সরিষার তেল, চাল, মসলা ও ঘি — ক্যাশ অন ডেলিভারিতে অর্ডার করুন।" />
+    <meta property="og:image" content="https://nuaimshop.github.io/assets/logo.jpg" />
+    <meta property="og:url" content="https://nuaimshop.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://nuaimshop.github.io/assets/logo.jpg" />
     <link rel="icon" href="assets/logo.jpg" />
     <title>Nuaim Shop — খাঁটি অর্গানিক খাবার</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -173,17 +180,23 @@
       .banner-wrap { padding-top: 1rem; }
       .banner {
         position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
-        min-height: 300px; display: flex; align-items: center;
+        display: flex; align-items: center; gap: 1.4rem; padding: 1.6rem;
+        background: linear-gradient(135deg, var(--surface) 0%, var(--orange-soft) 100%);
+        border: 1px solid var(--line);
       }
-      .banner img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .banner::after {
-        content: ""; position: absolute; inset: 0;
-        background: linear-gradient(90deg, rgba(43, 24, 6, .78) 0%, rgba(43, 24, 6, .55) 55%, rgba(43, 24, 6, .12) 100%);
+      .banner img.banner-logo {
+        width: min(240px, 42vw); aspect-ratio: 1; object-fit: cover; flex: none;
+        border-radius: 20px; box-shadow: var(--shadow);
       }
-      .banner-in { position: relative; z-index: 1; padding: 2rem 1.6rem; max-width: 620px; color: #fff; }
+      .banner-in { position: relative; z-index: 1; max-width: 620px; color: var(--ink); }
+      @media (max-width: 640px) {
+        .banner { flex-direction: column; text-align: center; padding: 1.4rem 1.1rem; }
+        .banner img.banner-logo { width: min(220px, 62vw); }
+        .banner .hero-cta { justify-content: center; }
+      }
       .banner .kicker { background: var(--orange); color: #fff; }
       .banner h1 { font-size: clamp(1.7rem, 5.5vw, 2.7rem); line-height: 1.25; margin: 0 0 .6rem; font-weight: 700; }
-      .banner p.lead { font-size: 1.02rem; margin: 0 0 1.2rem; color: #fdeeda; }
+      .banner p.lead { font-size: 1.02rem; margin: 0 0 1.2rem; color: var(--ink-soft); }
       .hero-cta { display: flex; gap: .7rem; flex-wrap: wrap; }
       .btn {
         border: none; border-radius: 999px; padding: .7rem 1.35rem; font-weight: 700; font-size: 1rem;
@@ -482,7 +495,7 @@
       <!-- BANNER -->
       <div class="wrap banner-wrap">
         <section class="banner">
-          <img class="bg" src="assets/hero.jpg" alt="" fetchpriority="high" />
+          <img class="banner-logo" src="assets/logo.jpg" alt="Nuaim Shop লোগো" fetchpriority="high" />
           <div class="banner-in">
             <span class="kicker" data-text="hero_kicker" data-en="100% organic · No adulteration">১০০% অর্গানিক · ভেজালমুক্ত</span>
             <h1 data-text="hero_title" data-en="The pure taste of nature, delivered to your home">প্রকৃতির খাঁটি স্বাদ, সরাসরি আপনার ঘরে</h1>
