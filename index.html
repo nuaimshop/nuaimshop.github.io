@@ -223,24 +223,19 @@
       .strip-item b { display: block; font-size: .95rem; line-height: 1.35; }
       .strip-item span { font-size: .83rem; color: var(--ink-faint); line-height: 1.45; display: block; }
 
-      /* ---------- categories ---------- */
+      /* ---------- categories (small text chips) ---------- */
       .cat-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 1rem; max-width: 760px; margin-inline: auto;
+        display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center;
+        max-width: 760px; margin-inline: auto;
       }
       .cat-card {
-        border: none; background: transparent; padding: 0; text-align: center; color: var(--ink);
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        padding: .45rem 1rem; border-radius: 999px; font-weight: 700; font-size: .95rem;
+        cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease;
       }
-      .cat-card .cat-img {
-        background: var(--surface); border: 2px solid var(--line); border-radius: 22px;
-        aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center;
-        transition: border-color .15s ease, transform .15s ease;
-      }
-      .cat-card img { width: 100%; height: 100%; object-fit: cover; }
-      .cat-card .cat-name { display: block; font-weight: 700; font-size: 1.02rem; margin-top: .5rem; }
-      .cat-card[aria-pressed="true"] .cat-img { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
-      .cat-card[aria-pressed="true"] .cat-name { color: var(--orange-deep); }
-      .cat-card:active .cat-img { transform: scale(.97); }
+      .cat-card .cat-name { display: inline; }
+      .cat-card[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
+      .cat-card:active { transform: scale(.97); }
       /* ---------- products ---------- */
       .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
       @media (max-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
@@ -1202,9 +1197,8 @@
           b.className = "cat-card"; b.type = "button";
           b.setAttribute("data-filter", c.id);
           b.setAttribute("aria-pressed", c.id === activeCat ? "true" : "false");
-          b.innerHTML = '<span class="cat-img"><img alt="" loading="lazy" src="assets/hero.jpg" /></span><span class="cat-name"></span>';
+          b.innerHTML = '<span class="cat-name"></span>';
           b.querySelector(".cat-name").textContent = c.name_bn;
-          b.querySelector("img").alt = c.name_bn;
           b.addEventListener("click", function () {
             activeCat = c.id;
             document.querySelectorAll(".cat-card").forEach(function (x) {
