@@ -274,17 +274,17 @@
       .price-unit { color: var(--ink-faint); font-size: .85rem; font-weight: 600; }
       .card-meta { display: flex; gap: .35rem; flex-wrap: wrap; }
       .pill { background: var(--green-soft); color: var(--green); font-size: .76rem; font-weight: 700; padding: .14rem .55rem; border-radius: 999px; }
-      .card-actions { display: flex; gap: .5rem; margin-top: .5rem; }
+      .card-actions { display: flex; gap: .45rem; margin-top: .5rem; }
       .add-btn {
-        flex: 1; border: 1.5px solid var(--orange); background: transparent; color: var(--orange-deep);
-        border-radius: 12px; font-weight: 700; font-size: .95rem; padding: .55rem .4rem; min-height: 2.9rem;
-        display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+        width: 2.6rem; height: 2.6rem; flex: none; border: 1.5px solid var(--orange); background: transparent; color: var(--orange-deep);
+        border-radius: 50%; padding: 0; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
       }
       .add-btn:hover { background: var(--orange-soft); }
       .add-btn.added { background: var(--orange); color: #fff; }
       .wa-btn {
-        width: 2.9rem; flex: none; border: none; border-radius: 12px; background: var(--wa); color: #fff;
-        display: grid; place-items: center; min-height: 2.9rem;
+        width: 2.6rem; height: 2.6rem; flex: none; border: none; border-radius: 50%; background: var(--wa); color: #fff;
+        display: grid; place-items: center; cursor: pointer; padding: 0;
       }
       .wa-btn:hover { background: var(--wa-deep); }
 
@@ -996,7 +996,7 @@
           var card = btn.closest(".card");
           var inList = !!basket[card.getAttribute("data-id")];
           btn.classList.toggle("added", inList);
-          btn.innerHTML = CART_SVG + (inList ? T("কার্টে যোগ হয়েছে ✓", "Added to cart ✓") : T("কার্টে যোগ করুন", "Add to cart"));
+          btn.innerHTML = CART_SVG + (inList ? "✓" : ""); btn.setAttribute("aria-label", inList ? T("কার্টে যোগ হয়েছে", "Added to cart") : T("কার্টে যোগ করুন", "Add to cart"));
         });
       }
 
