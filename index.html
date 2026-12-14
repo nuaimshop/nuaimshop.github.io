@@ -1359,7 +1359,7 @@
       <div class="zorvexa-ad" id="zorvexaAd" role="complementary" aria-label="Zorvexa BD বিজ্ঞাপন">
       <div class="ad-card">
         <button type="button" class="ad-close" id="zorvexaAdClose" aria-label="বন্ধ করুন">✕</button>
-        <div class="ad-welcome" data-en="Welcome to Nuaim Shop! Pure organic food — cash on delivery.">Nuaim Shop-এ স্বাগতম! খাঁটি অর্গানিক খাবার — ক্যাশ অন ডেলিভারি।</div>
+        <div class="ad-welcome" data-en="Thank you for using Nuaim Shop!">Nuaim Shop ব্যবহার করার জন্য ধন্যবাদ!</div>
         <div class="ad-kicker">Zorvexa BD</div>
         <div class="ad-title" data-en="Want a website for your shop?">আপনার দোকানের ওয়েবসাইট চান?</div>
         <p class="ad-text" data-en="Shop website, madrasa management, WiFi and visa service websites — made for you.">দোকানের ওয়েবসাইট, মাদরাসা ম্যানেজমেন্ট, WiFi ও ভিসা সেবার ওয়েবসাইট বানিয়ে দেওয়া হয়।</p>
@@ -1374,12 +1374,27 @@
       (function () {
         try { if (sessionStorage.getItem("zorvexa_ad_seen")) return; } catch (e) {}
         var ad = document.getElementById("zorvexaAd");
+        var shown = false, deepScrolled = false;
         function hide() {
           ad.classList.remove("show");
           try { sessionStorage.setItem("zorvexa_ad_seen", "1"); } catch (e) {}
         }
-        setTimeout(function () { ad.classList.add("show"); }, 900);
-        setTimeout(hide, 10900);
+        function show() {
+          if (shown) return;
+          shown = true;
+          ad.classList.add("show");
+          setTimeout(hide, 12000);
+        }
+        // প্রস্থানের সময়: কম্পিউটারে মাউস ওপরের দিকে নিলে
+        document.addEventListener("mouseout", function (e) {
+          if (!e.relatedTarget && e.clientY <= 8) show();
+        });
+        // মোবাইলে: নিচে ঘুরে আবার একদম ওপরে ফিরলে (বের হওয়ার লক্ষণ)
+        window.addEventListener("scroll", function () {
+          var y = window.scrollY || document.documentElement.scrollTop;
+          if (y > 700) deepScrolled = true;
+          else if (deepScrolled && y < 60) show();
+        }, { passive: true });
         document.getElementById("zorvexaAdClose").addEventListener("click", hide);
       })();
     </script>
