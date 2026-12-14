@@ -357,7 +357,7 @@
           card.appendChild(mp);
         }
         var foot = document.createElement("div"); foot.className = "memo-foot";
-        foot.textContent = "পেমেন্ট: ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা পরিশোধ)";
+        foot.textContent = (o.deliveryCharge ? ("ডেলিভারি চার্জ: " + bn(o.deliveryCharge) + " টাকা · ") : "") + "পেমেন্ট: ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা পরিশোধ)";
         card.appendChild(foot);
         var actions = document.createElement("div"); actions.className = "actions";
         var printBtn = document.createElement("button"); printBtn.textContent = "মেমো প্রিন্ট করুন";
