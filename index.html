@@ -598,6 +598,7 @@
 
             <div class="basket-empty" id="basketEmpty" data-en="Your cart is still empty. Tap “Add to cart” on a product card.">আপনার কার্ট এখনো খালি। পণ্যের কার্ড থেকে “কার্টে যোগ করুন” চাপুন।</div>
             <ul class="basket-list" id="basketList"></ul>
+            <p id="deliveryLine" style="font-weight:700;margin:.6rem 0 0"></p>
 
             <div class="order-form">
               <label><span data-en="Your name">আপনার নাম</span>
@@ -879,6 +880,7 @@
           name: c.name, phone: c.phone, address: c.address,
           email: (document.getElementById("custEmail").value || "").trim(),
           items: items || [], message: text, status: "new",
+          deliveryCharge: deliveryCharge(), weightKg: Math.round(basketWeightKg() * 100) / 100,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       }
@@ -925,6 +927,26 @@
         }
         return (any && complete) ? total : null;
       }
+      function unitWeightKg(unit) {
+        var u = String(unit || "").replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); }).toLowerCase();
+        var m = u.match(/[0-9]*\.?[0-9]+/);
+        var num = m ? parseFloat(m[0]) : null;
+        if (/গ্রাম|gram|gm|\bg\b/.test(u)) return (num || 500) / 1000;
+        if (/মিলি|ml/.test(u)) return (num || 500) / 1000;
+        if (/কেজি|kg/.test(u)) return num || 1;
+        if (/লিটার|litre|liter|\bl\b/.test(u)) return num || 1;
+        return 1;
+      }
+      function basketWeightKg() {
+        var w = 0;
+        for (var k in basket) w += unitWeightKg(basket[k].unit) * basket[k].qty;
+        return w;
+      }
+      function deliveryCharge() {
+        var w = basketWeightKg();
+        if (!w) return 0;
+        return 130 + Math.max(0, Math.ceil(w) - 1) * 20;
+      }
       function orderText() {
         var lines = ["আসসালামু আলাইকুম! Nuaim Shop থেকে অর্ডার করতে চাই:", ""];
         var i = 1;
@@ -937,6 +959,7 @@
           "নাম: " + (document.getElementById("custName").value || ""),
           "মোবাইল: " + (document.getElementById("custPhone").value || ""),
           "ঠিকানা: " + (document.getElementById("custAddress").value || ""),
+          "ডেলিভারি চার্জ: " + bn(deliveryCharge()) + " টাকা",
           "পেমেন্ট: ক্যাশ অন ডেলিভারি");
         return lines.join("\n");
       }
@@ -974,6 +997,11 @@
         document.getElementById("basketCount").textContent = bn(totalQty);
         document.getElementById("navCartCount").textContent = bn(totalQty);
         document.getElementById("floatCartCount").textContent = T(bn(totalQty) + " টি পণ্য", totalQty + (totalQty === 1 ? " item" : " items"));
+        var dl = document.getElementById("deliveryLine");
+        dl.textContent = ids.length
+          ? T("ডেলিভারি চার্জ: " + bn(deliveryCharge()) + " টাকা (১ কেজি পর্যন্ত ১৩০ টাকা, এরপর প্রতি কেজিতে ২০ টাকা করে বাড়বে)",
+              "Delivery charge: ৳" + deliveryCharge() + " (৳130 up to 1 kg, then ৳20 per extra kg)")
+          : "";
         var totalPrice = basketTotalPrice();
         document.getElementById("floatCartTotal").textContent =
           totalPrice !== null ? "৳" + bn(totalPrice.toLocaleString("en-IN")) : "";
