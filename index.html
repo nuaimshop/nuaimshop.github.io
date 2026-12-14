@@ -472,6 +472,15 @@
         position: absolute; top: .35rem; right: .5rem; background: transparent; border: 0; color: #fff;
         font-size: 1.05rem; cursor: pointer; padding: .3rem .45rem; line-height: 1; opacity: .85;
       }
+          .live-pill {
+        position: fixed; left: 12px; bottom: 92px; z-index: 9970;
+        display: none; align-items: center; gap: .45rem;
+        background: rgba(11,61,42,.92); color: #fff; font-size: .85rem; font-weight: 700;
+        padding: .45rem .8rem; border-radius: 999px; box-shadow: 0 8px 20px rgba(11,61,42,.35);
+        border: 1px solid rgba(255,255,255,.25);
+      }
+      .live-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; animation: livePulse 1.4s ease-in-out infinite; }
+      @keyframes livePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
     </style>
     </head>
   <body>
@@ -1351,6 +1360,37 @@
         setTimeout(function () { ad.classList.add("show"); }, 900);
         setTimeout(hide, 10900);
         document.getElementById("zorvexaAdClose").addEventListener("click", hide);
+      })();
+    </script>
+      <div class="live-pill" id="livePill" role="status"><span class="dot"></span><span id="liveText"></span></div>
+    <script>
+      (function () {
+        if (typeof DB === "undefined") return;
+        var sid = null;
+        try {
+          sid = sessionStorage.getItem("nuim_sid");
+          if (!sid) { sid = "s" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("nuim_sid", sid); }
+        } catch (e) { sid = "s" + Math.random().toString(36).slice(2); }
+        var ref = DB.collection("presence").doc(sid);
+        function beat() { ref.set({ ts: Date.now() }).catch(function () {}); }
+        beat();
+        setInterval(beat, 30000);
+        window.addEventListener("beforeunload", function () { ref.delete().catch(function () {}); });
+        function bnNum(n) {
+          if (window.NUIM_LANG === "en") return String(n);
+          return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; });
+        }
+        function refresh() {
+          DB.collection("presence").where("ts", ">", Date.now() - 75000).get().then(function (snap) {
+            var n = Math.max(snap.size, 1);
+            var pill = document.getElementById("livePill");
+            document.getElementById("liveText").textContent =
+              window.NUIM_LANG === "en" ? (n + " online now") : ("এখন লাইভ আছেন: " + bnNum(n) + " জন");
+            pill.style.display = "inline-flex";
+          }).catch(function () {});
+        }
+        refresh();
+        setInterval(refresh, 20000);
       })();
     </script>
   </body>
