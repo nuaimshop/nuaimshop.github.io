@@ -357,7 +357,15 @@
           card.appendChild(mp);
         }
         var foot = document.createElement("div"); foot.className = "memo-foot";
-        foot.textContent = (o.deliveryCharge ? ("ডেলিভারি চার্জ: " + bn(o.deliveryCharge) + " টাকা · ") : "") + "পেমেন্ট: ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা পরিশোধ)";
+        var footLines = [];
+        if (o.productTotal != null) footLines.push("পণ্যের দাম: " + bn(o.productTotal) + " টাকা");
+        if (o.deliveryCharge) footLines.push("ডেলিভারি চার্জ যোগ হয়েছে: + " + bn(o.deliveryCharge) + " টাকা");
+        if (o.grandTotal != null) footLines.push("সর্বমোট (ডেলিভারিসহ): " + bn(o.grandTotal) + " টাকা");
+        footLines.push("পেমেন্ট: ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা পরিশোধ)");
+        footLines.forEach(function (line) {
+          var fp = document.createElement("p"); fp.style.margin = ".2rem 0"; fp.textContent = line;
+          foot.appendChild(fp);
+        });
         card.appendChild(foot);
         var actions = document.createElement("div"); actions.className = "actions";
         var printBtn = document.createElement("button"); printBtn.textContent = "মেমো প্রিন্ট করুন";
@@ -367,6 +375,27 @@
           setTimeout(function () { card.classList.remove("printing"); }, 500);
         });
         actions.appendChild(printBtn);
+        var dlBtn = document.createElement("button"); dlBtn.textContent = "মেমো ডাউনলোড করুন";
+        dlBtn.addEventListener("click", function () {
+          var lines = ["Nuaim Shop — অর্ডার কনফার্ম মেমো", "মেমো নং: " + memoNo, "তারিখ: " + fmtDate(o.createdAt), ""];
+          if (o.name) lines.push("ক্রেতার নাম: " + o.name);
+          if (o.phone) lines.push("মোবাইল: " + o.phone);
+          if (o.address) lines.push("ঠিকানা: " + o.address);
+          lines.push("", "পণ্যসমূহ:");
+          (o.items || []).forEach(function (it, i) { lines.push(bn(i + 1) + ". " + it.name + " — " + bn(it.qty) + " " + (it.unit || "")); });
+          lines.push("");
+          if (o.productTotal != null) lines.push("পণ্যের দাম: " + bn(o.productTotal) + " টাকা");
+          if (o.deliveryCharge) lines.push("ডেলিভারি চার্জ যোগ হয়েছে: + " + bn(o.deliveryCharge) + " টাকা");
+          if (o.grandTotal != null) lines.push("সর্বমোট (ডেলিভারিসহ): " + bn(o.grandTotal) + " টাকা");
+          lines.push("পেমেন্ট: ক্যাশ অন ডেলিভারি");
+          var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "nuaim-shop-memo-" + memoNo + ".txt";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        });
+        actions.appendChild(dlBtn);
         if (o.status !== "done") {
           var doneBtn = document.createElement("button");
           doneBtn.className = "primary"; doneBtn.textContent = "সম্পন্ন করুন";
