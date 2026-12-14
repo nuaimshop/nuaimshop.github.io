@@ -472,15 +472,6 @@
         position: absolute; top: .35rem; right: .5rem; background: transparent; border: 0; color: #fff;
         font-size: 1.05rem; cursor: pointer; padding: .3rem .45rem; line-height: 1; opacity: .85;
       }
-          .live-pill {
-        position: fixed; left: 12px; bottom: 92px; z-index: 9970;
-        display: none; align-items: center; gap: .45rem;
-        background: rgba(11,61,42,.92); color: #fff; font-size: .85rem; font-weight: 700;
-        padding: .45rem .8rem; border-radius: 999px; box-shadow: 0 8px 20px rgba(11,61,42,.35);
-        border: 1px solid rgba(255,255,255,.25);
-      }
-      .live-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; animation: livePulse 1.4s ease-in-out infinite; }
-      @keyframes livePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
     </style>
     </head>
   <body>
@@ -615,7 +606,7 @@
               <label><span data-en="Mobile number">মোবাইল নম্বর</span>
                 <input type="tel" id="custPhone" autocomplete="tel" placeholder="01XXXXXXXXX" />
               </label>
-              <label><span data-en="Address">ঠিকানা</span>
+              <label><span data-en="Address (required)">ঠিকানা (আবশ্যক)</span>
                 <textarea id="custAddress" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা" data-en-ph="House/holding, road, area, district"></textarea>
               </label>
               <label><span data-en="Email (optional — to get a copy of your order)">ইমেইল (ঐচ্ছিক — অর্ডারের কপি ইমেইলে পেতে)</span>
@@ -1116,10 +1107,16 @@
       document.getElementById("basketBtn").addEventListener("click", goBasket);
       document.getElementById("floatCart").addEventListener("click", goBasket);
       document.getElementById("navCartBtn").addEventListener("click", goBasket);
+      function checkCust() {
+        var c = custInfo();
+        if (!c.name) { toast(T("অর্ডারের জন্য আপনার নাম লিখুন", "Please enter your name to order")); document.getElementById("custName").focus(); return false; }
+        if (!c.phone) { toast(T("অর্ডারের জন্য আপনার মোবাইল নম্বর লিখুন", "Please enter your mobile number to order")); document.getElementById("custPhone").focus(); return false; }
+        if (!c.address) { toast(T("অর্ডারের জন্য আপনার ঠিকানা লিখুন — ঠিকানা ছাড়া অর্ডার করা যাবে না", "Please enter your address — orders cannot be placed without an address")); document.getElementById("custAddress").focus(); return false; }
+        return true;
+      }
       document.getElementById("orderBtn").addEventListener("click", function () {
         if (!Object.keys(basket).length) { toast(T("আগে কার্টে অন্তত একটি পণ্য যোগ করুন", "Add at least one product to the cart first")); return; }
-        var c = custInfo();
-        if (!c.name || !c.phone) { toast(T("অর্ডারের জন্য আপনার নাম ও মোবাইল নম্বর লিখুন", "Please enter your name and mobile number to order")); document.getElementById("custName").focus(); return; }
+        if (!checkCust()) return;
         var btn = document.getElementById("orderBtn");
         btn.disabled = true; btn.textContent = T("পাঠানো হচ্ছে…", "Sending…");
         recordOrder(orderText(), basketItems()).then(function () {
@@ -1136,6 +1133,7 @@
       });
       document.getElementById("sendWaBtn").addEventListener("click", function () {
         if (!Object.keys(basket).length) { toast(T("আগে কার্টে অন্তত একটি পণ্য যোগ করুন", "Add at least one product to the cart first")); return; }
+        if (!checkCust()) return;
         var text = orderText();
         recordOrder(text, basketItems()).catch(function () {});
         emailOrder(text);
@@ -1144,6 +1142,7 @@
       });
       document.getElementById("copyBtn").addEventListener("click", function () {
         if (!Object.keys(basket).length) { toast(T("আগে কার্টে অন্তত একটি পণ্য যোগ করুন", "Add at least one product to the cart first")); return; }
+        if (!checkCust()) return;
         var text = orderText();
         function done() { toast(T("অর্ডারের লেখা কপি হয়েছে — WhatsApp-এ পেস্ট করে পাঠান", "Order text copied — paste it in WhatsApp to send")); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1360,37 +1359,6 @@
         setTimeout(function () { ad.classList.add("show"); }, 900);
         setTimeout(hide, 10900);
         document.getElementById("zorvexaAdClose").addEventListener("click", hide);
-      })();
-    </script>
-      <div class="live-pill" id="livePill" role="status"><span class="dot"></span><span id="liveText"></span></div>
-    <script>
-      (function () {
-        if (typeof DB === "undefined") return;
-        var sid = null;
-        try {
-          sid = sessionStorage.getItem("nuim_sid");
-          if (!sid) { sid = "s" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("nuim_sid", sid); }
-        } catch (e) { sid = "s" + Math.random().toString(36).slice(2); }
-        var ref = DB.collection("presence").doc(sid);
-        function beat() { ref.set({ ts: Date.now() }).catch(function () {}); }
-        beat();
-        setInterval(beat, 30000);
-        window.addEventListener("beforeunload", function () { ref.delete().catch(function () {}); });
-        function bnNum(n) {
-          if (window.NUIM_LANG === "en") return String(n);
-          return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; });
-        }
-        function refresh() {
-          DB.collection("presence").where("ts", ">", Date.now() - 75000).get().then(function (snap) {
-            var n = Math.max(snap.size, 1);
-            var pill = document.getElementById("livePill");
-            document.getElementById("liveText").textContent =
-              window.NUIM_LANG === "en" ? (n + " online now") : ("এখন লাইভ আছেন: " + bnNum(n) + " জন");
-            pill.style.display = "inline-flex";
-          }).catch(function () {});
-        }
-        refresh();
-        setInterval(refresh, 20000);
       })();
     </script>
   </body>
