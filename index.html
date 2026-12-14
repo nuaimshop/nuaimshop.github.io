@@ -515,10 +515,19 @@
     </nav>
 
     <main id="top">
+      <!-- CATEGORIES -->
+      <section class="section" id="categories" style="padding-bottom:.4rem">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-en="Categories">ক্যাটাগরিসমূহ</h2>
+          </div>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+      </section>
+
       <!-- BANNER -->
       <div class="wrap banner-wrap">
         <section class="banner">
-          <img class="banner-logo" src="assets/logo.jpg" alt="Nuaim Shop লোগো" fetchpriority="high" />
           <div class="banner-in">
             <span class="kicker" data-text="hero_kicker" data-en="100% organic · No adulteration">১০০% অর্গানিক · ভেজালমুক্ত</span>
             <h1 data-text="hero_title" data-en="The pure taste of nature, delivered to your home">প্রকৃতির খাঁটি স্বাদ, সরাসরি আপনার ঘরে</h1>
@@ -556,16 +565,6 @@
         </section>
       </div>
 
-      <!-- CATEGORIES -->
-      <section class="section" id="categories" style="padding-bottom:.4rem">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 data-en="Categories">ক্যাটাগরিসমূহ</h2>
-          </div>
-          <div class="cat-grid" id="catGrid"></div>
-        </div>
-      </section>
-
       <!-- PRODUCTS -->
       <section class="section" id="products" style="padding-top:1.2rem">
         <div class="wrap">
@@ -593,7 +592,7 @@
 
             <div class="basket-empty" id="basketEmpty" data-en="Your cart is still empty. Tap “Add to cart” on a product card.">আপনার কার্ট এখনো খালি। পণ্যের কার্ড থেকে “কার্টে যোগ করুন” চাপুন।</div>
             <ul class="basket-list" id="basketList"></ul>
-            <p id="deliveryLine" style="font-weight:700;margin:.6rem 0 0"></p>
+            <div id="deliveryLine" style="margin:.7rem 0 0"></div>
 
             <div class="order-form">
               <label><span data-en="Your name">আপনার নাম</span>
@@ -876,6 +875,8 @@
           email: (document.getElementById("custEmail").value || "").trim(),
           items: items || [], message: text, status: "new",
           deliveryCharge: deliveryCharge(), weightKg: Math.round(basketWeightKg() * 100) / 100,
+          productTotal: basketTotalPrice(),
+          grandTotal: basketTotalPrice() !== null ? basketTotalPrice() + deliveryCharge() : null,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       }
@@ -954,8 +955,13 @@
           "নাম: " + (document.getElementById("custName").value || ""),
           "মোবাইল: " + (document.getElementById("custPhone").value || ""),
           "ঠিকানা: " + (document.getElementById("custAddress").value || ""),
-          "ডেলিভারি চার্জ: " + bn(deliveryCharge()) + " টাকা",
-          "পেমেন্ট: ক্যাশ অন ডেলিভারি");
+          "ডেলিভারি চার্জ যোগ হয়েছে: " + bn(deliveryCharge()) + " টাকা");
+        var pt2 = basketTotalPrice();
+        if (pt2 !== null) {
+          lines.push("পণ্যের দাম: " + bn(pt2) + " টাকা",
+            "সর্বমোট (ডেলিভারিসহ): " + bn(pt2 + deliveryCharge()) + " টাকা");
+        }
+        lines.push("পেমেন্ট: ক্যাশ অন ডেলিভারি");
         return lines.join("\n");
       }
       function renderBasket() {
@@ -993,10 +999,18 @@
         document.getElementById("navCartCount").textContent = bn(totalQty);
         document.getElementById("floatCartCount").textContent = T(bn(totalQty) + " টি পণ্য", totalQty + (totalQty === 1 ? " item" : " items"));
         var dl = document.getElementById("deliveryLine");
-        dl.textContent = ids.length
-          ? T("ডেলিভারি চার্জ: " + bn(deliveryCharge()) + " টাকা (১ কেজি পর্যন্ত ১৩০ টাকা, এরপর প্রতি কেজিতে ২০ টাকা করে বাড়বে)",
-              "Delivery charge: ৳" + deliveryCharge() + " (৳130 up to 1 kg, then ৳20 per extra kg)")
-          : "";
+        if (!ids.length) { dl.innerHTML = ""; }
+        else {
+          var dc = deliveryCharge();
+          var pt = basketTotalPrice();
+          var rows = "";
+          if (pt !== null) rows += '<div style="display:flex;justify-content:space-between"><span>' + T("পণ্যের দাম", "Product price") + '</span><b>' + bn(pt) + ' ' + T("টাকা", "tk") + '</b></div>';
+          rows += '<div style="display:flex;justify-content:space-between;color:var(--orange-deep,#c2410c)"><span>' + T("ডেলিভারি চার্জ যোগ হয়েছে", "Delivery charge added") + '</span><b>+ ' + bn(dc) + ' ' + T("টাকা", "tk") + '</b></div>';
+          if (pt !== null) rows += '<div style="display:flex;justify-content:space-between;border-top:1px dashed var(--line);margin-top:.35rem;padding-top:.35rem;font-size:1.05rem"><span>' + T("সর্বমোট (ডেলিভারিসহ)", "Total (with delivery)") + '</span><b>' + bn(pt + dc) + ' ' + T("টাকা", "tk") + '</b></div>';
+          else rows += '<p style="margin:.35rem 0 0;font-size:.88rem;color:var(--ink-faint)">' + T("পণ্যের দামের সাথে এই ডেলিভারি চার্জ যোগ হয়ে মোট হিসাব ফোনে/WhatsApp-এ জানিয়ে দেওয়া হবে।", "This delivery charge will be added to the product price and the total confirmed by phone/WhatsApp.") + '</p>';
+          rows += '<p style="margin:.3rem 0 0;font-size:.82rem;color:var(--ink-faint)">' + T("(১ কেজি পর্যন্ত ১৩০ টাকা, এরপর প্রতি কেজিতে ২০ টাকা করে বাড়বে)", "(৳130 up to 1 kg, then ৳20 per extra kg)") + '</p>';
+          dl.innerHTML = rows;
+        }
         var totalPrice = basketTotalPrice();
         document.getElementById("floatCartTotal").textContent =
           totalPrice !== null ? "৳" + bn(totalPrice.toLocaleString("en-IN")) : "";
