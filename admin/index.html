@@ -36,6 +36,23 @@
   h1 { font-size:1.4rem; } h2 { font-size:1.15rem; margin:.2rem 0 .6rem; }
   .actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.7rem; }
   a { color:var(--green); }
+  .memo { border:1.5px dashed var(--green); background:#fff; }
+  .memo-head { text-align:center; border-bottom:2px solid var(--green); padding-bottom:.5rem; margin-bottom:.6rem; }
+  .memo-head b { font-size:1.2rem; color:var(--green-deep); }
+  .memo-head .muted { margin:.15rem 0 0; }
+  .memo-meta { display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; font-size:.92rem; margin-bottom:.5rem; }
+  .memo table { width:100%; border-collapse:collapse; margin:.5rem 0; }
+  .memo th, .memo td { border:1px solid var(--line); padding:.45rem .6rem; text-align:left; }
+  .memo th { background:#f3ecd7; }
+  .memo td.qty, .memo th.qty { text-align:center; width:7rem; }
+  .memo .cust p { margin:.25rem 0; }
+  .memo-foot { border-top:1px dashed var(--line); margin-top:.6rem; padding-top:.5rem; font-weight:700; }
+  @media print {
+    body * { visibility:hidden; }
+    .memo.printing, .memo.printing * { visibility:visible; }
+    .memo.printing { position:absolute; top:0; left:0; right:0; margin:0; border:none; }
+    .memo.printing .actions { display:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -297,21 +314,59 @@
       box.innerHTML = "";
       snap.forEach(function (doc) {
         var o = doc.data();
-        var items = (o.items || []).map(function (it) { return "• " + it.name + " — " + bn(it.qty) + " " + (it.unit || ""); }).join("\n");
-        if (!items && o.message) items = o.message;
+        var memoNo = doc.id.slice(0, 8).toUpperCase();
         var card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML =
-          '<div class="row" style="justify-content:space-between"><b></b><span class="badge' + (o.status === "done" ? " done" : "") + '">' + (o.status === "done" ? "সম্পন্ন" : "নতুন অর্ডার") + '</span></div>' +
-          '<p class="muted" style="margin:.3rem 0"></p>' +
-          '<p class="order-items" style="margin:.4rem 0"></p>' +
-          '<p style="margin:.3rem 0"></p>' +
-          '<div class="actions"></div>';
-        card.querySelector("b").textContent = (o.name || "নাম নেই") + " · " + (o.phone || "");
-        card.querySelector(".muted").textContent = fmtDate(o.createdAt);
-        card.querySelector(".order-items").textContent = items;
-        card.querySelectorAll("p")[2].textContent = o.address ? ("ঠিকানা: " + o.address) : "";
-        var actions = card.querySelector(".actions");
+        card.className = "card memo";
+        var head = document.createElement("div"); head.className = "memo-head";
+        var hb = document.createElement("b"); hb.textContent = "Nuaim Shop"; head.appendChild(hb);
+        var hm = document.createElement("p"); hm.className = "muted"; hm.textContent = "অর্ডার কনফার্ম মেমো"; head.appendChild(hm);
+        card.appendChild(head);
+        var meta = document.createElement("div"); meta.className = "memo-meta";
+        var m1 = document.createElement("span"); m1.textContent = "মেমো নং: " + memoNo;
+        var m2 = document.createElement("span"); m2.textContent = fmtDate(o.createdAt);
+        var badge = document.createElement("span");
+        badge.className = "badge" + (o.status === "done" ? " done" : "");
+        badge.textContent = o.status === "done" ? "সম্পন্ন" : "নতুন অর্ডার";
+        meta.appendChild(m1); meta.appendChild(m2); meta.appendChild(badge);
+        card.appendChild(meta);
+        var cust = document.createElement("div"); cust.className = "cust";
+        [["ক্রেতার নাম: ", o.name || "নাম নেই"], ["মোবাইল: ", o.phone || ""], ["ঠিকানা: ", o.address || ""], ["ইমেইল: ", o.email || ""]].forEach(function (pair) {
+          if (!pair[1]) return;
+          var p = document.createElement("p");
+          var b = document.createElement("b"); b.textContent = pair[0];
+          p.appendChild(b); p.appendChild(document.createTextNode(pair[1]));
+          cust.appendChild(p);
+        });
+        card.appendChild(cust);
+        var items = o.items || [];
+        if (items.length) {
+          var table = document.createElement("table");
+          var thead = document.createElement("tr");
+          var th1 = document.createElement("th"); th1.textContent = "পণ্য";
+          var th2 = document.createElement("th"); th2.className = "qty"; th2.textContent = "পরিমাণ";
+          thead.appendChild(th1); thead.appendChild(th2); table.appendChild(thead);
+          items.forEach(function (it, i) {
+            var tr = document.createElement("tr");
+            var td1 = document.createElement("td"); td1.textContent = bn(i + 1) + ". " + it.name;
+            var td2 = document.createElement("td"); td2.className = "qty"; td2.textContent = bn(it.qty) + " " + (it.unit || "");
+            tr.appendChild(td1); tr.appendChild(td2); table.appendChild(tr);
+          });
+          card.appendChild(table);
+        } else if (o.message) {
+          var mp = document.createElement("p"); mp.className = "order-items"; mp.textContent = o.message;
+          card.appendChild(mp);
+        }
+        var foot = document.createElement("div"); foot.className = "memo-foot";
+        foot.textContent = "পেমেন্ট: ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা পরিশোধ)";
+        card.appendChild(foot);
+        var actions = document.createElement("div"); actions.className = "actions";
+        var printBtn = document.createElement("button"); printBtn.textContent = "মেমো প্রিন্ট করুন";
+        printBtn.addEventListener("click", function () {
+          card.classList.add("printing");
+          window.print();
+          setTimeout(function () { card.classList.remove("printing"); }, 500);
+        });
+        actions.appendChild(printBtn);
         if (o.status !== "done") {
           var doneBtn = document.createElement("button");
           doneBtn.className = "primary"; doneBtn.textContent = "সম্পন্ন করুন";
@@ -324,6 +379,7 @@
           if (confirm("এই অর্ডারটি মুছে ফেলবেন?")) DB.collection("orders").doc(doc.id).delete().then(function () { msg("অর্ডার মোছা হয়েছে"); });
         });
         actions.appendChild(delBtn);
+        card.appendChild(actions);
         box.appendChild(card);
       });
     }, function () {
