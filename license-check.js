@@ -43,7 +43,7 @@
       '<a href="https://wa.me/8801609114365" target="_blank" rel="noopener" ' +
       'style="display:block;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;' +
       'font-size:16px;padding:12px;border-radius:10px">WhatsApp: 01609-114365</a>' +
-      '<a href="https://baijidsarker420-bit.github.io/zorvexa-bd/" target="_blank" rel="noopener" ' +
+      '<a href="https://zorvexabd.github.io/" target="_blank" rel="noopener" ' +
       'style="display:block;background:#fff;color:#0b3d2a;text-decoration:none;font-weight:700;' +
       'font-size:15px;padding:11px;border:1.5px solid #0b3d2a;border-radius:10px">Zorvexa BD ওয়েবসাইট</a>' +
       "</div></div>";
