@@ -479,6 +479,15 @@
       .slide-dots { position: absolute; right: .8rem; bottom: .8rem; display: flex; gap: .35rem; }
       .slide-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.55); cursor: pointer; }
       .slide-dots button.on { background: #fff; transform: scale(1.25); }
+          .live-pill {
+        position: fixed; left: 12px; bottom: 92px; z-index: 9970;
+        display: none; align-items: center; gap: .45rem;
+        background: rgba(11,61,42,.92); color: #fff; font-size: .85rem; font-weight: 700;
+        padding: .45rem .8rem; border-radius: 999px; box-shadow: 0 8px 20px rgba(11,61,42,.35);
+        border: 1px solid rgba(255,255,255,.25);
+      }
+      .live-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; animation: livePulse 1.4s ease-in-out infinite; }
+      @keyframes livePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
     </style>
     </head>
   <body>
@@ -1427,6 +1436,32 @@
           else if (deepScrolled && y < 60) show();
         }, { passive: true });
         document.getElementById("zorvexaAdClose").addEventListener("click", hide);
+      })();
+    </script>
+      <div class="live-pill" id="livePill" role="status"><span class="dot"></span><span id="liveText"></span></div>
+    <script>
+      (function () {
+        if (typeof DB === "undefined") return;
+        var sid = null;
+        try {
+          sid = sessionStorage.getItem("nuim_sid");
+          if (!sid) { sid = "s" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("nuim_sid", sid); }
+        } catch (e) { sid = "s" + Math.random().toString(36).slice(2); }
+        var ref = DB.collection("presence").doc(sid);
+        function beat() { ref.set({ ts: Date.now() }).catch(function () {}); }
+        beat();
+        setInterval(beat, 30000);
+        window.addEventListener("beforeunload", function () { ref.delete().catch(function () {}); });
+        function refresh() {
+          DB.collection("presence").where("ts", ">", Date.now() - 75000).get().then(function (snap) {
+            var n = Math.max(snap.size, 1);
+            document.getElementById("liveText").textContent =
+              window.NUIM_LANG === "en" ? (n + " online now") : ("এখন অনলাইন আছেন: " + String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }) + " জন");
+            document.getElementById("livePill").style.display = "inline-flex";
+          }).catch(function () {});
+        }
+        refresh();
+        setInterval(refresh, 20000);
       })();
     </script>
   </body>
