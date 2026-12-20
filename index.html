@@ -272,6 +272,9 @@
       .price-row { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; margin-top: auto; padding-top: .35rem; }
       .price { font-weight: 700; color: var(--orange-deep); font-size: 1.18rem; }
       .price-unit { color: var(--ink-faint); font-size: .85rem; font-weight: 600; }
+      .old-price { color: var(--ink-faint); text-decoration: line-through; font-weight: 600; font-size: .95rem; }
+      .off-badge { position: absolute; top: .5rem; left: .5rem; background: #dc2626; color: #fff; font-weight: 800; font-size: .8rem; padding: .15rem .5rem; border-radius: 999px; box-shadow: 0 4px 10px rgba(220,38,38,.4); z-index: 2; }
+      .card-img { position: relative; }
       .card-meta { display: flex; gap: .35rem; flex-wrap: wrap; }
       .pill { background: var(--green-soft); color: var(--green); font-size: .76rem; font-weight: 700; padding: .14rem .55rem; border-radius: 999px; }
       .card-actions { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: .45rem; margin-top: .5rem; }
@@ -1042,6 +1045,17 @@
             priceEl.className = "price";
             priceEl.textContent = "৳" + bn(Number(p.price).toLocaleString("en-IN"));
             row.appendChild(priceEl);
+            var oldP = Number(p.old_price) || 0, newP = Number(p.price) || 0;
+            if (oldP > newP && newP > 0) {
+              var oldEl = document.createElement("span");
+              oldEl.className = "old-price";
+              oldEl.textContent = "৳" + bn(oldP.toLocaleString("en-IN"));
+              row.appendChild(oldEl);
+              var badge = document.createElement("span");
+              badge.className = "off-badge";
+              badge.textContent = bn(Math.round((oldP - newP) / oldP * 100)) + "% " + T("ছাড়", "OFF");
+              card.querySelector(".card-img").appendChild(badge);
+            }
           }
           if (p.unit) {
             var unitEl = document.createElement("span");
