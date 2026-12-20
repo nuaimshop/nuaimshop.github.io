@@ -275,6 +275,8 @@
       .old-price { color: var(--ink-faint); text-decoration: line-through; font-weight: 600; font-size: .95rem; }
       .off-badge { position: absolute; top: .5rem; left: .5rem; background: #dc2626; color: #fff; font-weight: 800; font-size: .8rem; padding: .15rem .5rem; border-radius: 999px; box-shadow: 0 4px 10px rgba(220,38,38,.4); z-index: 2; }
       .card-img { position: relative; }
+      .stock-note { font-size: .82rem; font-weight: 700; color: #b45309; }
+      .stock-out { font-size: .82rem; font-weight: 800; color: #dc2626; }
       .card-meta { display: flex; gap: .35rem; flex-wrap: wrap; }
       .pill { background: var(--green-soft); color: var(--green); font-size: .76rem; font-weight: 700; padding: .14rem .55rem; border-radius: 999px; }
       .card-actions { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: .45rem; margin-top: .5rem; }
@@ -1064,6 +1066,13 @@
             row.appendChild(unitEl);
           }
           card.querySelector(".card-body").insertBefore(row, card.querySelector(".card-meta"));
+          if (p.stock !== undefined && p.stock !== "" && p.stock !== null) {
+            var st = Number(p.stock);
+            var note = document.createElement("div");
+            if (st <= 0) { note.className = "stock-out"; note.textContent = T("স্টক শেষ", "Out of stock"); }
+            else if (st <= 5) { note.className = "stock-note"; note.textContent = T("মাত্র ", "Only ") + bn(st) + T("টি বাকি", " left"); }
+            if (note.textContent) card.querySelector(".card-body").insertBefore(note, card.querySelector(".card-meta"));
+          }
           grid.appendChild(card);
         });
         initProductBindings();
