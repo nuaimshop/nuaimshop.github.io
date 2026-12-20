@@ -89,6 +89,7 @@
       <button type="button" data-tab="products" aria-selected="false">পণ্যসমূহ</button>
       <button type="button" data-tab="categories" aria-selected="false">ক্যাটাগরি</button>
       <button type="button" data-tab="texts" aria-selected="false">ওয়েবসাইটের লেখা</button>
+      <button type="button" data-tab="reviews" aria-selected="false">রিভিউ</button>
       <button type="button" data-tab="settings" aria-selected="false">সেটিংস</button>
     </div>
     <div class="msg ok" id="panelMsg"></div>
@@ -177,6 +178,15 @@
           <div id="textFields"></div>
           <button class="primary" type="submit">সংরক্ষণ করুন</button>
         </form>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="tab-reviews" class="hidden">
+      <div class="card">
+        <h2>ক্রেতাদের রিভিউ</h2>
+        <p class="muted">খারাপ বা ভুয়া রিভিউ থাকলে মুছে দিন।</p>
+        <div id="reviewsList"></div>
       </div>
     </section>
 
@@ -286,7 +296,7 @@
     b.addEventListener("click", function () {
       document.querySelectorAll(".tabs button").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
       b.setAttribute("aria-selected", "true");
-      ["orders", "products", "categories", "texts", "settings"].forEach(function (t) {
+      ["orders", "products", "categories", "texts", "reviews", "settings"].forEach(function (t) {
         $("tab-" + t).classList.toggle("hidden", t !== b.getAttribute("data-tab"));
       });
     });
@@ -300,7 +310,7 @@
     if (me && me.email) {
       DB.collection("config").doc("login").set({ emails: [me.email] }).catch(function () {});
     }
-    loadOrders(); loadProducts(); loadSettings(); loadCategories(); loadTexts();
+    loadOrders(); loadProducts(); loadSettings(); loadCategories(); loadTexts(); loadReviewsAdmin();
   }
 
   // ---------- orders ----------
@@ -697,6 +707,33 @@
       else $("emailErr").textContent = "ইমেইল বদলানো যায়নি — আবার চেষ্টা করুন।";
     });
   });
+
+  // ---------- reviews ----------
+  function loadReviewsAdmin() {
+    DB.collection("reviews").get().then(function (snap) {
+      var box = $("reviewsList");
+      box.innerHTML = snap.empty ? '<p class="muted">এখনো কোনো রিভিউ আসেনি।</p>' : "";
+      snap.forEach(function (d) {
+        var r = d.data();
+        var div = document.createElement("div");
+        div.style.cssText = "border-bottom:1px solid var(--line,#eee);padding:.6rem 0";
+        var stars = "";
+        for (var i = 1; i <= 5; i++) stars += i <= r.stars ? "★" : "☆";
+        div.innerHTML = '<div style="color:#f59e0b"></div><b></b> <span class="muted"></span><p style="margin:.2rem 0"></p>';
+        div.querySelector("div").textContent = stars;
+        div.querySelector("b").textContent = r.name || "";
+        div.querySelector("span").textContent = "· " + (r.productName || "");
+        div.querySelector("p").textContent = r.text || "";
+        var del = document.createElement("button");
+        del.type = "button"; del.textContent = "মুছুন";
+        del.addEventListener("click", function () {
+          if (confirm("এই রিভিউটি মুছে ফেলবেন?")) DB.collection("reviews").doc(d.id).delete().then(loadReviewsAdmin);
+        });
+        div.appendChild(del);
+        box.appendChild(div);
+      });
+    }).catch(function () { $("reviewsList").innerHTML = '<p class="muted">রিভিউ লোড হয়নি।</p>'; });
+  }
 
   // ---------- settings ----------
   function loadSettings() {
