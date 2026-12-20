@@ -1073,9 +1073,19 @@
             else if (st <= 5) { note.className = "stock-note"; note.textContent = T("মাত্র ", "Only ") + bn(st) + T("টি বাকি", " left"); }
             if (note.textContent) card.querySelector(".card-body").insertBefore(note, card.querySelector(".card-meta"));
           }
+          var ratingEl = document.createElement("button");
+          ratingEl.type = "button";
+          ratingEl.className = "rating-line";
+          ratingEl.style.cssText = "background:none;border:none;padding:.15rem 0;font-size:.85rem;font-weight:700;color:var(--ink-soft,#555);cursor:pointer;text-align:left";
+          ratingEl.textContent = T("⭐ রিভিউ দিন", "⭐ Write a review");
+          ratingEl.addEventListener("click", function () { openReviews(card); });
+          card.querySelector(".card-body").insertBefore(ratingEl, card.querySelector(".card-meta"));
+          if (false) {
+          }
           grid.appendChild(card);
         });
         initProductBindings();
+        loadReviews();
         buildSlideshow(products);
         fillCategoryImages(products);
         applyFilters();
@@ -1283,6 +1293,95 @@
       applyContent(cacheGet("nuim_content"));
       var cachedProducts = cacheGet("nuim_products");
       if (cachedProducts && cachedProducts.length) renderProducts(cachedProducts);
+
+      // ---------- রিভিউ ----------
+      var REVIEWS = {};
+      function loadReviews() {
+        DB.collection("reviews").get().then(function (snap) {
+          REVIEWS = {};
+          snap.forEach(function (d) {
+            var r = d.data(); r.id = d.id;
+            if (!REVIEWS[r.productId]) REVIEWS[r.productId] = [];
+            REVIEWS[r.productId].push(r);
+          });
+          document.querySelectorAll(".card[data-id]").forEach(function (card) {
+            var list = REVIEWS[card.getAttribute("data-id")] || [];
+            var el = card.querySelector(".rating-line");
+            if (!el) return;
+            if (list.length) {
+              var avg = list.reduce(function (a, r) { return a + (Number(r.stars) || 0); }, 0) / list.length;
+              el.innerHTML = "⭐ " + bn(avg.toFixed(1)) + " (" + bn(list.length) + T("টি রিভিউ", " reviews") + ")";
+            } else {
+              el.textContent = T("⭐ রিভিউ দিন", "⭐ Write a review");
+            }
+          });
+        }).catch(function () {});
+      }
+      var reviewModal = document.createElement("div");
+      reviewModal.id = "reviewModal";
+      reviewModal.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:flex-end;justify-content:center";
+      reviewModal.innerHTML =
+        '<div style="background:var(--card,#fff);color:var(--ink,#111);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:1.1rem">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><h3 id="rvTitle" style="margin:0"></h3>' +
+        '<button type="button" id="rvClose" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:inherit">✕</button></div>' +
+        '<div id="rvList" style="margin:.8rem 0"></div>' +
+        '<h4 style="margin:.6rem 0 .4rem">' + "আপনার রিভিউ দিন" + '</h4>' +
+        '<div id="rvStars" style="font-size:1.9rem;letter-spacing:.2rem;cursor:pointer"></div>' +
+        '<input id="rvName" placeholder="আপনার নাম" style="width:100%;margin:.5rem 0;padding:.65rem;border:1px solid var(--line,#ddd);border-radius:.6rem;background:transparent;color:inherit" />' +
+        '<textarea id="rvText" rows="3" placeholder="পণ্যটি কেমন লাগলো লিখুন" style="width:100%;padding:.65rem;border:1px solid var(--line,#ddd);border-radius:.6rem;background:transparent;color:inherit"></textarea>' +
+        '<button type="button" id="rvSubmit" style="width:100%;margin-top:.6rem;padding:.8rem;border:none;border-radius:.7rem;background:#f97316;color:#fff;font-weight:800;font-size:1rem;cursor:pointer">রিভিউ পাঠান</button>' +
+        '</div>';
+      document.body.appendChild(reviewModal);
+      var rvProduct = null, rvStars = 5;
+      function drawRvStars() {
+        var box = document.getElementById("rvStars");
+        box.innerHTML = "";
+        for (var i = 1; i <= 5; i++) {
+          var sp = document.createElement("span");
+          sp.textContent = i <= rvStars ? "★" : "☆";
+          sp.style.color = i <= rvStars ? "#f59e0b" : "#bbb";
+          (function (n) { sp.addEventListener("click", function () { rvStars = n; drawRvStars(); }); })(i);
+          box.appendChild(sp);
+        }
+      }
+      function openReviews(card) {
+        rvProduct = { id: card.getAttribute("data-id"), name: card.getAttribute("data-name") };
+        document.getElementById("rvTitle").textContent = rvProduct.name;
+        var list = (REVIEWS[rvProduct.id] || []).slice().reverse();
+        var box = document.getElementById("rvList");
+        box.innerHTML = list.length ? "" : '<p style="color:var(--ink-faint,#777)">এখনো কোনো রিভিউ নেই। প্রথম রিভিউটি আপনিই দিন!</p>';
+        list.forEach(function (r) {
+          var div = document.createElement("div");
+          div.style.cssText = "border-bottom:1px solid var(--line,#eee);padding:.55rem 0";
+          var stars = "";
+          for (var i = 1; i <= 5; i++) stars += i <= r.stars ? "★" : "☆";
+          div.innerHTML = '<div style="color:#f59e0b"></div><b></b><p style="margin:.2rem 0"></p>';
+          div.querySelector("div").textContent = stars;
+          div.querySelector("b").textContent = r.name || "";
+          div.querySelector("p").textContent = r.text || "";
+          box.appendChild(div);
+        });
+        rvStars = 5; drawRvStars();
+        reviewModal.style.display = "flex";
+      }
+      document.getElementById("rvClose").addEventListener("click", function () { reviewModal.style.display = "none"; });
+      reviewModal.addEventListener("click", function (e) { if (e.target === reviewModal) reviewModal.style.display = "none"; });
+      document.getElementById("rvSubmit").addEventListener("click", function () {
+        var name = document.getElementById("rvName").value.trim();
+        var text = document.getElementById("rvText").value.trim();
+        if (!name) { toast(T("আপনার নাম লিখুন", "Enter your name")); return; }
+        if (!text) { toast(T("রিভিউ লিখুন", "Write your review")); return; }
+        DB.collection("reviews").add({
+          productId: rvProduct.id, productName: rvProduct.name,
+          name: name.slice(0, 60), stars: rvStars, text: text.slice(0, 500),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(function () {
+          toast(T("ধন্যবাদ! আপনার রিভিউ যোগ হয়েছে ⭐", "Thank you! Review added ⭐"));
+          document.getElementById("rvText").value = "";
+          reviewModal.style.display = "none";
+          loadReviews();
+        }).catch(function () { toast(T("রিভিউ পাঠানো যায়নি — আবার চেষ্টা করুন", "Could not send review")); });
+      });
 
       // সেটিংস ও পণ্য লোড (অ্যাডমিন প্যানেল থেকে; না পেলে সংরক্ষিত তালিকা)
       DB.collection("settings").doc("main").get().then(function (doc) {
