@@ -117,6 +117,7 @@
           </label>
           <label>একক <input id="pUnit" placeholder="কেজি / লিটার / প্যাকেট" /></label>
           <label>দাম (টাকা, ঐচ্ছিক) <input id="pPrice" inputmode="numeric" placeholder="যেমন ৫৫০" /></label>
+          <label>পুরনো দাম (টাকা, ঐচ্ছিক — দিলে ছাড়ের ব্যাজ দেখাবে) <input id="pOldPrice" inputmode="numeric" placeholder="যেমন ৮০০" /></label>
           <label>ট্যাগ (ছবির ওপরে ছোট লেখা) <input id="pTag" /></label>
           <label>বিবরণ <textarea id="pDesc" rows="3"></textarea></label>
           <label>বৈশিষ্ট্য (কমা দিয়ে আলাদা করুন) <input id="pPills" placeholder="ভেজালমুক্ত, কাঁচের জারে প্যাকেজিং" /></label>
@@ -477,6 +478,7 @@
     $("pCategory").value = p.category || "sweet";
     $("pUnit").value = p.unit || "";
     $("pPrice").value = p.price || "";
+    $("pOldPrice").value = p.old_price || "";
     $("pTag").value = p.tag || "";
     $("pDesc").value = p.description || "";
     $("pPills").value = (p.pills || []).join(", ");
@@ -524,6 +526,7 @@
       category: $("pCategory").value,
       unit: $("pUnit").value.trim(),
       price: $("pPrice").value.trim(),
+      old_price: $("pOldPrice").value.trim(),
       tag: $("pTag").value.trim(),
       description: $("pDesc").value.trim(),
       pills: $("pPills").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean),
